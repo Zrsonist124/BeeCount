@@ -145,6 +145,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 关键：必须显式拉 main 的最新提交。
+          # 默认拉的是「触发本次运行的那个 sha」，而 sync 任务刚把上游合并成新提交
+          # 推到 main —— 不写 ref，构建的会是合并前的旧代码（版本号却是新的）。
+          ref: main
+          fetch-depth: 0
 
       # ---------- 护栏 1：敏感权限 ----------
       - name: Guard - sensitive permissions
