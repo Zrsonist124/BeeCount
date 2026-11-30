@@ -77,23 +77,41 @@ jobs:
         if: steps.release.outputs.new == 'true' || inputs.force
         run: |
           BASE=$(git rev-parse HEAD)
-          if ! git merge --no-edit upstream/main; then
-            # 只容许「AndroidManifest.xml」这一处冲突：取上游版本，再把我们的加固两行补回去
-            CONFLICTS=$(git diff --name-only --diff-filter=U | tr '\n' ' ')
+          set +e
+          git merge --no-commit --no-ff upstream/main
+          MERGE_RC=$?
+          set -e
+          if [ $MERGE_RC -ne 0 ]; then
+            echo "== git merge 返回 $MERGE_RC，开始检查冲突 =="
+            git status --short || true
+            CONFLICTS=$(git diff --name-only --diff-filter=U || true)
             echo "冲突文件: $CONFLICTS"
-            if [ "$CONFLICTS" = "android/app/src/main/AndroidManifest.xml " ]; then
-              git checkout --theirs android/app/src/main/AndroidManifest.xml
-              if ! grep -q 'allowBackup' android/app/src/main/AndroidManifest.xml; then
-                sed -i 's|android:requestLegacyExternalStorage="true"|android:requestLegacyExternalStorage="true"\n        android:allowBackup="false"\n        android:fullBackupContent="false"|' android/app/src/main/AndroidManifest.xml
-              fi
-              git add android/app/src/main/AndroidManifest.xml
-              git commit --no-edit
-              echo "已自动合并 AndroidManifest.xml 并补回 allowBackup=false"
-            else
+            if [ -z "$CONFLICTS" ]; then
+              echo "::error::合并失败但没有产生冲突文件（git 自身报错），看上面输出"
               git merge --abort || true
-              echo "::error::冲突不在预期范围，需要人工合并"
               exit 1
             fi
+            for f in $CONFLICTS; do
+              case "$f" in
+                android/app/src/main/AndroidManifest.xml|lib/services/update/update_checker.dart|.github/workflows/*)
+                  echo "保留本地版本: $f"
+                  git checkout --ours -- "$f" && git add -- "$f"
+                  ;;
+                *)
+                  echo "::error::未预期的冲突文件 $f —— 需要人工合并"
+                  git merge --abort || true
+                  exit 1
+                  ;;
+              esac
+            done
+            # 合并后确认加固两行还在（上游若改了 application 标签，checkout --ours 会保留我们的版本）
+            if ! grep -q 'allowBackup' android/app/src/main/AndroidManifest.xml; then
+              sed -i 's|android:requestLegacyExternalStorage="true"|android:requestLegacyExternalStorage="true"\n        android:allowBackup="false"\n        android:fullBackupContent="false"|' android/app/src/main/AndroidManifest.xml
+              git add android/app/src/main/AndroidManifest.xml
+              echo "已补回 allowBackup=false"
+            fi
+            git commit --no-edit
+            echo "冲突已自动解决并提交"
           fi
           # GITHUB_TOKEN 无权推送包含 workflow 文件变更的提交：
           #   refusing to allow a GitHub App to create or update workflow ... without workflows permission
