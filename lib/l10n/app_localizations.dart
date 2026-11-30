@@ -100,6 +100,192 @@ abstract class AppLocalizations {
     Locale('zh', 'TW')
   ];
 
+  /// No description provided for @agentQueryFlowCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{flow} · {count} transactions'**
+  String agentQueryFlowCount(int count, String flow);
+
+  /// No description provided for @agentQueryOpenBills.
+  ///
+  /// In en, this message translates to:
+  /// **'View {countLabel}'**
+  String agentQueryOpenBills(String countLabel);
+
+  /// No description provided for @agentQueryIncomeAndExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and expenses'**
+  String get agentQueryIncomeAndExpense;
+
+  /// No description provided for @agentQueryTotalByDate.
+  ///
+  /// In en, this message translates to:
+  /// **'{flow} this month through {date}'**
+  String agentQueryTotalByDate(String date, String flow);
+
+  /// No description provided for @agentQueryBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Query details'**
+  String get agentQueryBasis;
+
+  /// No description provided for @agentQueryReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking {scope}…'**
+  String agentQueryReading(String scope);
+
+  /// No description provided for @agentQueryThisMonthFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'this month’s {flow}'**
+  String agentQueryThisMonthFlow(String flow);
+
+  /// No description provided for @agentQueryReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {countLabel}. Preparing your answer…'**
+  String agentQueryReady(String countLabel);
+
+  /// No description provided for @agentQueryReadyPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Results ready. Preparing your answer…'**
+  String get agentQueryReadyPrivate;
+
+  /// No description provided for @agentQueryBasisRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{start} – {end}'**
+  String agentQueryBasisRange(String start, String end);
+
+  /// No description provided for @agentQueryStatsExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Excludes internal transfers and bills excluded from statistics'**
+  String get agentQueryStatsExcluded;
+
+  /// No description provided for @agentQueryStatsIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes bills marked as excluded from statistics. Internal transfers are excluded.'**
+  String get agentQueryStatsIncluded;
+
+  /// No description provided for @agentQueryRetained.
+  ///
+  /// In en, this message translates to:
+  /// **'The explanation was interrupted. Your checked results are available.'**
+  String get agentQueryRetained;
+
+  /// No description provided for @agentQueryResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue explanation'**
+  String get agentQueryResume;
+
+  /// No description provided for @agentQueryRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry query'**
+  String get agentQueryRetry;
+
+  /// No description provided for @agentQueryReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The ledger query did not finish'**
+  String get agentQueryReadFailed;
+
+  /// No description provided for @agentEvidenceScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Query scope'**
+  String get agentEvidenceScope;
+
+  /// No description provided for @agentEvidenceNextPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get agentEvidenceNextPage;
+
+  /// No description provided for @agentEvidenceLedgerChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The active ledger has changed'**
+  String get agentEvidenceLedgerChanged;
+
+  /// No description provided for @agentEvidenceBills.
+  ///
+  /// In en, this message translates to:
+  /// **'View related bills'**
+  String get agentEvidenceBills;
+
+  /// No description provided for @agentEvidenceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} matching transactions'**
+  String agentEvidenceCount(int count);
+
+  /// No description provided for @agentEvidenceFirstPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to first page'**
+  String get agentEvidenceFirstPage;
+
+  /// No description provided for @agentEvidenceExcluded.
+  ///
+  /// In en, this message translates to:
+  /// **'What-if exclusions applied'**
+  String get agentEvidenceExcluded;
+
+  /// No description provided for @agentDepthAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get agentDepthAuto;
+
+  /// No description provided for @agentDepthAutoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjusts to your question. Multi-step reviews can use up to 8 rounds.'**
+  String get agentDepthAutoDescription;
+
+  /// No description provided for @agentReceiptUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some bills on this receipt have been removed from this ledger.'**
+  String get agentReceiptUnavailable;
+
+  /// No description provided for @agentReceiptInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your bills were saved. The rest of the reply was interrupted.'**
+  String get agentReceiptInterrupted;
+
+  /// No description provided for @agentReceiptPartlySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Some entries could not be saved. Only the saved entries are shown.'**
+  String get agentReceiptPartlySaved;
+
+  /// No description provided for @agentQueryPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Some requested checks are still pending. You can continue from here.'**
+  String get agentQueryPartial;
+
+  /// No description provided for @agentMonthlyReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review this period'**
+  String get agentMonthlyReview;
+
+  /// No description provided for @agentMonthlyReviewPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the period shown in Insights. Compare income, expenses and categories with the previous comparable period, and explain the largest changes.'**
+  String get agentMonthlyReviewPrompt;
+
   /// No description provided for @agentActivityPreparing.
   ///
   /// In en, this message translates to:
@@ -1023,6 +1209,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today'**
   String get widgetToday;
+
+  /// No description provided for @widgetFrequentCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequent categories'**
+  String get widgetFrequentCategories;
+
+  /// No description provided for @widgetNoFrequentCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'No frequent categories'**
+  String get widgetNoFrequentCategories;
+
+  /// No description provided for @widgetAccountBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'Account balances'**
+  String get widgetAccountBalances;
+
+  /// No description provided for @widgetSpendingShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of spending'**
+  String get widgetSpendingShare;
+
+  /// No description provided for @widgetAddExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get widgetAddExpense;
 
   /// No description provided for @widgetQuickAddLabel.
   ///
@@ -3535,7 +3751,7 @@ abstract class AppLocalizations {
   /// No description provided for @mineDownloadResult.
   ///
   /// In en, this message translates to:
-  /// **'Imported: {inserted} records'**
+  /// **'New transactions: {inserted}'**
   String mineDownloadResult(Object inserted);
 
   /// No description provided for @mineLoginTitle.
@@ -3729,6 +3945,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report issues or suggestions'**
   String get mineFeedbackSubtitle;
+
+  /// No description provided for @feedbackChooseType.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a feedback type'**
+  String get feedbackChooseType;
+
+  /// No description provided for @feedbackBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug report'**
+  String get feedbackBug;
+
+  /// No description provided for @feedbackQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage question'**
+  String get feedbackQuestion;
+
+  /// No description provided for @feedbackFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature request'**
+  String get feedbackFeature;
+
+  /// No description provided for @feedbackBugHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a crash, error, or unexpected result'**
+  String get feedbackBugHint;
+
+  /// No description provided for @feedbackQuestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask how to use an existing feature'**
+  String get feedbackQuestionHint;
+
+  /// No description provided for @feedbackFeatureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a new feature or an improvement'**
+  String get feedbackFeatureHint;
 
   /// No description provided for @mineHelp.
   ///
@@ -8281,7 +8539,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetGalleryQuickAddDesc.
   ///
   /// In en, this message translates to:
-  /// **'One-tap entry for your frequent categories'**
+  /// **'See your frequent categories and tap to add an expense.'**
   String get widgetGalleryQuickAddDesc;
 
   /// No description provided for @widgetGalleryBudgetDesc.
@@ -8371,7 +8629,7 @@ abstract class AppLocalizations {
   /// No description provided for @iosWidgetStep4.
   ///
   /// In en, this message translates to:
-  /// **'Select medium widget and add to home screen'**
+  /// **'Choose a size and add the widget to your Home Screen'**
   String get iosWidgetStep4;
 
   /// No description provided for @androidWidgetStep1.
@@ -8407,7 +8665,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetDescription.
   ///
   /// In en, this message translates to:
-  /// **'Widget automatically syncs to display today\'s and this month\'s income and expense data, refreshing every 30 minutes. Data updates immediately when app is opened.'**
+  /// **'Widgets show your latest ledger snapshot. When BeeCount follows the system, the widget can switch its language and appearance on the Home Screen.'**
   String get widgetDescription;
 
   /// No description provided for @widgetQuickEntryTitle.
@@ -8419,7 +8677,7 @@ abstract class AppLocalizations {
   /// No description provided for @widgetQuickEntryDesc.
   ///
   /// In en, this message translates to:
-  /// **'Tap the left side of the widget to quickly add an expense, or tap the right side to add an income. You can also use beecount://new?type=transfer via Shortcuts to quickly start a transfer.'**
+  /// **'On the medium Overview widget, tap the left side to add an expense or the right side to add income. Tap Quick Add to enter an expense. For a transfer, use beecount://new?type=transfer in Shortcuts.'**
   String get widgetQuickEntryDesc;
 
   /// No description provided for @appName.
@@ -9766,6 +10024,120 @@ abstract class AppLocalizations {
   /// **'Copied to clipboard'**
   String get logCenterCopied;
 
+  /// No description provided for @logCenterErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Errors'**
+  String get logCenterErrors;
+
+  /// No description provided for @logCenterNoErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'No error logs'**
+  String get logCenterNoErrors;
+
+  /// No description provided for @logCenterOtherLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Other log entries: {count}'**
+  String logCenterOtherLogs(int count);
+
+  /// No description provided for @logCenterNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No logs match these filters'**
+  String get logCenterNoMatches;
+
+  /// No description provided for @logCenterViewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all logs'**
+  String get logCenterViewAll;
+
+  /// No description provided for @logCenterSearchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Search all logs ({count})'**
+  String logCenterSearchAll(int count);
+
+  /// No description provided for @logCenterResetFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset filters and view all'**
+  String get logCenterResetFilters;
+
+  /// No description provided for @logShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share logs'**
+  String get logShareTitle;
+
+  /// No description provided for @logShareScope.
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} log entries will be shared as recorded.'**
+  String logShareScope(int count);
+
+  /// No description provided for @logShareOriginalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Original logs may include email addresses, transaction details or server addresses.'**
+  String get logShareOriginalHint;
+
+  /// No description provided for @logSharePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'File preview'**
+  String get logSharePreview;
+
+  /// No description provided for @logShareFullscreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen'**
+  String get logShareFullscreen;
+
+  /// No description provided for @logShareSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Share TXT file'**
+  String get logShareSend;
+
+  /// No description provided for @logSharePreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing file…'**
+  String get logSharePreparing;
+
+  /// No description provided for @logShareLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t prepare the log file.'**
+  String get logShareLoadFailed;
+
+  /// No description provided for @logShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open the share sheet. Retry or save this file.'**
+  String get logShareFailed;
+
+  /// No description provided for @logShareSaveFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save file'**
+  String get logShareSaveFile;
+
+  /// No description provided for @logShareSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save the file. You can try again.'**
+  String get logShareSaveFailed;
+
+  /// No description provided for @logShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'BeeCount logs'**
+  String get logShareSubject;
+
   /// No description provided for @configImportExportTitle.
   ///
   /// In en, this message translates to:
@@ -10093,7 +10465,7 @@ abstract class AppLocalizations {
   /// No description provided for @ledgersConflictDownloadSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Download successful, merged {inserted} transactions'**
+  /// **'Download complete. New transactions: {inserted}'**
   String ledgersConflictDownloadSuccess(int inserted);
 
   /// No description provided for @storageManagementTitle.
@@ -10489,7 +10861,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiChatClearHistoryDialogContent.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to clear all conversation records? This action cannot be undone.'**
+  /// **'Clear the messages in this conversation? Entries you have saved will stay in your ledger.'**
   String get aiChatClearHistoryDialogContent;
 
   /// No description provided for @aiChatInputHint.
@@ -10695,6 +11067,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The transaction details are incomplete. Please include an amount and purpose, then try again.'**
   String get agentRecordIncomplete;
+
+  /// No description provided for @agentRecordChooseSubcategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries were saved. Please add one of these {parent} categories to your original request and send it again: {choices}.'**
+  String agentRecordChooseSubcategory(String parent, String choices);
 
   /// No description provided for @agentRecordCreated.
   ///
@@ -13516,6 +13894,18 @@ abstract class AppLocalizations {
   /// **'Set up'**
   String get budgetSetupAction;
 
+  /// No description provided for @cloudSyncPushConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud retained its version for {count} conflicting edit(s).'**
+  String cloudSyncPushConflicts(int count);
+
+  /// No description provided for @cloudSyncPushUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} change(s) have not been confirmed and remain queued.'**
+  String cloudSyncPushUnconfirmed(int count);
+
   /// No description provided for @syncHealthTitle.
   ///
   /// In en, this message translates to:
@@ -13659,6 +14049,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pending pushes'**
   String get syncHealthRowUnpushed;
+
+  /// No description provided for @syncHealthRecentConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{In the past 7 days, Cloud could not accept 1 local edit because of a version conflict.} other{In the past 7 days, Cloud could not accept {count} local edits because of version conflicts.}}'**
+  String syncHealthRecentConflicts(int count);
 
   /// No description provided for @syncHealthValue.
   ///
@@ -16378,6 +16774,30 @@ abstract class AppLocalizations {
   /// **'More categories'**
   String get v4RecordingMoreCategories;
 
+  /// No description provided for @v4RecordingCategoryColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick categories per row'**
+  String get v4RecordingCategoryColumns;
+
+  /// No description provided for @v4RecordingCategoryColumnsFour.
+  ///
+  /// In en, this message translates to:
+  /// **'4 (default)'**
+  String get v4RecordingCategoryColumnsFour;
+
+  /// No description provided for @v4RecordingCategoryColumnsFive.
+  ///
+  /// In en, this message translates to:
+  /// **'5'**
+  String get v4RecordingCategoryColumnsFive;
+
+  /// No description provided for @v4RecordingCategoryColumnsScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to income and expense entry on this device'**
+  String get v4RecordingCategoryColumnsScope;
+
   /// No description provided for @v4RecordingCalculationHint.
   ///
   /// In en, this message translates to:
@@ -17368,17 +17788,17 @@ abstract class AppLocalizations {
   /// **'Account cash flow'**
   String get v4AccountCashflow;
 
-  /// No description provided for @v4AccountNetFlow.
+  /// No description provided for @v4AccountNetIncome.
   ///
   /// In en, this message translates to:
-  /// **'Net inflow'**
-  String get v4AccountNetFlow;
+  /// **'Net income'**
+  String get v4AccountNetIncome;
 
-  /// No description provided for @v4AccountFlowRules.
+  /// No description provided for @v4AccountStatsExcludeTransfers.
   ///
   /// In en, this message translates to:
-  /// **'Includes transfers; respects excluded statistics'**
-  String get v4AccountFlowRules;
+  /// **'Transfers are excluded from income and expenses'**
+  String get v4AccountStatsExcludeTransfers;
 
   /// No description provided for @v4AccountBalanceRangeNote.
   ///
@@ -17949,6 +18369,912 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not move the transactions. Check your connection and try again.'**
   String get transactionMoveFailed;
+
+  /// No description provided for @cloudRecurringOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted by Cloud'**
+  String get cloudRecurringOwner;
+
+  /// No description provided for @cloudRecurringPausedService.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic posting is disabled on this server.'**
+  String get cloudRecurringPausedService;
+
+  /// No description provided for @cloudRecurringPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Local recurring bills'**
+  String get cloudRecurringPending;
+
+  /// No description provided for @cloudRecurringWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for sync'**
+  String get cloudRecurringWaiting;
+
+  /// No description provided for @cloudRecurringReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get cloudRecurringReview;
+
+  /// No description provided for @cloudRecurringSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'A similar Cloud rule exists. Link it or keep both.'**
+  String get cloudRecurringSimilar;
+
+  /// No description provided for @cloudRecurringInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the linked category, account and schedule.'**
+  String get cloudRecurringInvalid;
+
+  /// No description provided for @cloudRecurringAdopt.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer to Cloud'**
+  String get cloudRecurringAdopt;
+
+  /// No description provided for @cloudRecurringCreateSeparate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a separate Cloud rule'**
+  String get cloudRecurringCreateSeparate;
+
+  /// No description provided for @cloudRecurringLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the matching Cloud rule, or create a separate one.'**
+  String get cloudRecurringLink;
+
+  /// No description provided for @cloudRecurringConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule has changed or is being posted. Review the latest version.'**
+  String get cloudRecurringConflict;
+
+  /// No description provided for @cloudRecurringUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot load recurring rules for this ledger. Sync the ledger and check that the server supports recurring rules.'**
+  String get cloudRecurringUpgrade;
+
+  /// No description provided for @cloudRecurringCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · Showing cached rules. Cloud continues using the last confirmed schedule.'**
+  String get cloudRecurringCached;
+
+  /// No description provided for @cloudRecurringDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Local draft awaiting submission'**
+  String get cloudRecurringDraft;
+
+  /// No description provided for @cloudRecurringSaveDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Save draft'**
+  String get cloudRecurringSaveDraft;
+
+  /// No description provided for @cloudRecurringName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule name'**
+  String get cloudRecurringName;
+
+  /// No description provided for @cloudRecurringZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule time zone'**
+  String get cloudRecurringZone;
+
+  /// No description provided for @cloudRecurringConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the posting dates to save this rule to Cloud.'**
+  String get cloudRecurringConfirm;
+
+  /// No description provided for @cloudRecurringDistinct.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm this is a separate recurring bill'**
+  String get cloudRecurringDistinct;
+
+  /// No description provided for @cloudRecurringConflictDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the latest rule'**
+  String get cloudRecurringConflictDraft;
+
+  /// No description provided for @cloudRecurringManualReview.
+  ///
+  /// In en, this message translates to:
+  /// **'This local copy has edits or attachments. Review both entries before removing the duplicate.'**
+  String get cloudRecurringManualReview;
+
+  /// No description provided for @cloudRecurringDeletedHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'A cloud transaction was deleted in the following history. Confirm to remove its local copy as well.'**
+  String get cloudRecurringDeletedHistory;
+
+  /// No description provided for @cloudRecurringKeepCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'These periods already have a transaction. Keep the confirmed one and remove its unsubmitted local copy.'**
+  String get cloudRecurringKeepCloud;
+
+  /// No description provided for @cloudRecurringDraftChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes in your draft'**
+  String get cloudRecurringDraftChanges;
+
+  /// No description provided for @cloudRecurringWeekDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of week'**
+  String get cloudRecurringWeekDay;
+
+  /// No description provided for @cloudRecurringYearMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get cloudRecurringYearMonth;
+
+  /// No description provided for @cloudRecurringSyncFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync this ledger before transferring its rules.'**
+  String get cloudRecurringSyncFirst;
+
+  /// No description provided for @aiChatNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation options'**
+  String get aiChatNavigation;
+
+  /// No description provided for @aiChatNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get aiChatNew;
+
+  /// No description provided for @aiChatHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Past conversations'**
+  String get aiChatHistory;
+
+  /// No description provided for @aiChatNoHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No earlier conversations in this ledger yet.'**
+  String get aiChatNoHistory;
+
+  /// No description provided for @aiChatPermissionsDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions and execution depth'**
+  String get aiChatPermissionsDepth;
+
+  /// No description provided for @aiChatClearCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this conversation'**
+  String get aiChatClearCurrent;
+
+  /// No description provided for @aiChatAnswerActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer options'**
+  String get aiChatAnswerActions;
+
+  /// No description provided for @aiChatCopyAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy answer'**
+  String get aiChatCopyAnswer;
+
+  /// No description provided for @aiChatAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask again'**
+  String get aiChatAskAgain;
+
+  /// No description provided for @aiChatRepeatQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Run with the same filters'**
+  String get aiChatRepeatQuery;
+
+  /// No description provided for @aiChatCheckedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {count} ledger queries'**
+  String aiChatCheckedCount(int count);
+
+  /// No description provided for @aiChatQueryProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Execution details'**
+  String get aiChatQueryProcess;
+
+  /// No description provided for @aiChatWriteAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookkeeping permission'**
+  String get aiChatWriteAccess;
+
+  /// No description provided for @aiChatWriteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this entry to your ledger?'**
+  String get aiChatWriteQuestion;
+
+  /// No description provided for @aiChatConfirmWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm entry'**
+  String get aiChatConfirmWrite;
+
+  /// No description provided for @aiChatWriteCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled. No entry was saved.'**
+  String get aiChatWriteCancelled;
+
+  /// No description provided for @aiChatInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer interrupted'**
+  String get aiChatInterrupted;
+
+  /// No description provided for @aiChatStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer stopped'**
+  String get aiChatStopped;
+
+  /// No description provided for @aiChatHiddenMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message hidden in privacy mode'**
+  String get aiChatHiddenMessage;
+
+  /// No description provided for @aiChatReceiptView.
+  ///
+  /// In en, this message translates to:
+  /// **'View this entry'**
+  String get aiChatReceiptView;
+
+  /// No description provided for @aiChatReplyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the full answer'**
+  String get aiChatReplyDetails;
+
+  /// No description provided for @agentAnswerIncomeExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and expenses'**
+  String get agentAnswerIncomeExpense;
+
+  /// No description provided for @agentAnswerMonthBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} balance'**
+  String agentAnswerMonthBalance(String month);
+
+  /// No description provided for @agentAnswerAccountBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by account'**
+  String get agentAnswerAccountBreakdown;
+
+  /// No description provided for @agentAnswerLowerExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent less than the previous period'**
+  String get agentAnswerLowerExpense;
+
+  /// No description provided for @agentAnswerHigherExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent more than the previous period'**
+  String get agentAnswerHigherExpense;
+
+  /// No description provided for @agentAnswerEqualExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending matched the previous period'**
+  String get agentAnswerEqualExpense;
+
+  /// No description provided for @agentAnswerUnassignedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No account assigned'**
+  String get agentAnswerUnassignedAccount;
+
+  /// No description provided for @agentAnswerTransferNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} internal transfers excluded from income and expenses.'**
+  String agentAnswerTransferNote(int count);
+
+  /// No description provided for @agentAnswerFrozenBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill at the time of the answer'**
+  String get agentAnswerFrozenBill;
+
+  /// No description provided for @agentAnswerCurrentBill.
+  ///
+  /// In en, this message translates to:
+  /// **'View current bill'**
+  String get agentAnswerCurrentBill;
+
+  /// No description provided for @agentAnswerBillChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill has changed since this answer.'**
+  String get agentAnswerBillChanged;
+
+  /// No description provided for @agentAnswerBillGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The original bill is no longer in this ledger. Its recorded values are shown here.'**
+  String get agentAnswerBillGone;
+
+  /// No description provided for @agentAnswerCurrentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Current amount'**
+  String get agentAnswerCurrentAmount;
+
+  /// No description provided for @agentAnswerCurrentAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Current account'**
+  String get agentAnswerCurrentAccount;
+
+  /// No description provided for @agentAnswerLegacyEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'This older answer saved its filters only. You can use them to look up the current bills.'**
+  String get agentAnswerLegacyEvidence;
+
+  /// No description provided for @agentAnswerLookupCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up current bills'**
+  String get agentAnswerLookupCurrent;
+
+  /// No description provided for @agentAnswerCurrentResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Current bills matching the original filters'**
+  String get agentAnswerCurrentResults;
+
+  /// No description provided for @agentAnswerSnapshotUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The saved evidence could not be read.'**
+  String get agentAnswerSnapshotUnavailable;
+
+  /// No description provided for @aiChatStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like to explore?'**
+  String get aiChatStartTitle;
+
+  /// No description provided for @aiChatStartExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending this period'**
+  String get aiChatStartExpense;
+
+  /// No description provided for @aiChatStartExpenseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 expense} other{{count} expenses}}'**
+  String aiChatStartExpenseCount(int count);
+
+  /// No description provided for @aiChatStartTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending trend'**
+  String get aiChatStartTrend;
+
+  /// No description provided for @aiChatStartReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review this period'**
+  String get aiChatStartReview;
+
+  /// No description provided for @aiChatStartReviewPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the income and spending in this ledger from {start} through {end}.'**
+  String aiChatStartReviewPrompt(String start, String end);
+
+  /// No description provided for @aiChatStartTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'You could also ask'**
+  String get aiChatStartTopics;
+
+  /// No description provided for @aiChatStartFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Which accounts paid for dining?'**
+  String get aiChatStartFood;
+
+  /// No description provided for @aiChatStartFoodPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Which accounts paid for dining in this ledger from {start} through {end}, and how much did each spend?'**
+  String aiChatStartFoodPrompt(String start, String end);
+
+  /// No description provided for @aiChatStartCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'How did spending change from the previous period?'**
+  String get aiChatStartCompare;
+
+  /// No description provided for @aiChatStartComparePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare spending in this ledger from {start} through {end} with the corresponding dates in the previous period.'**
+  String aiChatStartComparePrompt(String start, String end);
+
+  /// No description provided for @aiChatStartShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'How much went to shopping?'**
+  String get aiChatStartShopping;
+
+  /// No description provided for @aiChatStartShoppingPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How much did this ledger spend on shopping from {start} through {end}?'**
+  String aiChatStartShoppingPrompt(String start, String end);
+
+  /// No description provided for @aiChatStartRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a lunch expense'**
+  String get aiChatStartRecord;
+
+  /// No description provided for @aiChatStartRecordDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a lunch expense of '**
+  String get aiChatStartRecordDraft;
+
+  /// No description provided for @aiChatStartNoBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with your first transaction'**
+  String get aiChatStartNoBills;
+
+  /// No description provided for @aiChatStartNoBillsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'This ledger has no transactions yet. Enter an amount and what it was for to record your first expense.'**
+  String get aiChatStartNoBillsDetail;
+
+  /// No description provided for @aiChatStartNoModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a text model first'**
+  String get aiChatStartNoModel;
+
+  /// No description provided for @aiChatStartNoModelDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a text service so the assistant can understand your questions and use ledger tools.'**
+  String get aiChatStartNoModelDetail;
+
+  /// No description provided for @aiChatStartModelSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AI service settings'**
+  String get aiChatStartModelSettings;
+
+  /// No description provided for @aiChatStartLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'The ledger overview could not load'**
+  String get aiChatStartLoadError;
+
+  /// No description provided for @aiChatStartLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your ledger…'**
+  String get aiChatStartLoading;
+
+  /// No description provided for @aiChatStartQuickActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick actions'**
+  String get aiChatStartQuickActions;
+
+  /// No description provided for @aiChatComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your ledger…'**
+  String get aiChatComposerHint;
+
+  /// No description provided for @aiChatRetryAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get aiChatRetryAnswer;
+
+  /// No description provided for @aiChatPreviousPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'What about last month?'**
+  String get aiChatPreviousPeriod;
+
+  /// No description provided for @aiChatDiningAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Dining by account'**
+  String get aiChatDiningAccounts;
+
+  /// No description provided for @agentAnswerSnapshotLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved the latest {saved} of {total} matching bills at the time of the answer.'**
+  String agentAnswerSnapshotLimit(int saved, int total);
+
+  /// No description provided for @aiChatComposerUnconfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a text model to ask…'**
+  String get aiChatComposerUnconfigured;
+
+  /// No description provided for @aiChatAssistantName.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Assistant'**
+  String get aiChatAssistantName;
+
+  /// No description provided for @skinCollectionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1-skin collection} other{{count}-skin collection}}'**
+  String skinCollectionCount(int count);
+
+  /// No description provided for @skinOwnedCollectionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned · {count, plural, one{1 skin} other{{count} skins}}'**
+  String skinOwnedCollectionCount(int count);
+
+  /// No description provided for @skinUnlockPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock {count, plural, one{1 skin} other{{count} skins}} · {price}'**
+  String skinUnlockPack(int count, String price);
+
+  /// No description provided for @skinRestoreOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored for {names}.'**
+  String skinRestoreOwned(String names);
+
+  /// No description provided for @skinRestoreMissingPack.
+  ///
+  /// In en, this message translates to:
+  /// **'No purchase was found for {name}. Check with the Apple Account used to buy it.'**
+  String skinRestoreMissingPack(String name);
+
+  /// No description provided for @skinRedeemDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an offer code in the App Store sheet to unlock the collection it covers.'**
+  String get skinRedeemDetails;
+
+  /// No description provided for @skinPreviewExpand.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-screen preview'**
+  String get skinPreviewExpand;
+
+  /// No description provided for @skinPreviewLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample ledger'**
+  String get skinPreviewLedger;
+
+  /// No description provided for @skinPreviewLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get skinPreviewLight;
+
+  /// No description provided for @skinPreviewDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get skinPreviewDark;
+
+  /// No description provided for @skinPreviewLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get skinPreviewLunch;
+
+  /// No description provided for @skinPreviewMetro.
+  ///
+  /// In en, this message translates to:
+  /// **'Subway'**
+  String get skinPreviewMetro;
+
+  /// No description provided for @skinPreviewCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get skinPreviewCoffee;
+
+  /// No description provided for @skinPreviewIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Freelance income'**
+  String get skinPreviewIncome;
+
+  /// No description provided for @cloudVersionRecommendCloudTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade BeeCount Cloud'**
+  String get cloudVersionRecommendCloudTitle;
+
+  /// No description provided for @cloudVersionRequireCloudTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'BeeCount Cloud Upgrade Required'**
+  String get cloudVersionRequireCloudTitle;
+
+  /// No description provided for @cloudVersionRecommendAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update BeeCount App'**
+  String get cloudVersionRecommendAppTitle;
+
+  /// No description provided for @cloudVersionRequireAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'BeeCount App Update Required'**
+  String get cloudVersionRequireAppTitle;
+
+  /// No description provided for @cloudVersionHomePauseCloudTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync Paused · Upgrade Cloud'**
+  String get cloudVersionHomePauseCloudTitle;
+
+  /// No description provided for @cloudVersionHomePauseAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync Paused · Update App'**
+  String get cloudVersionHomePauseAppTitle;
+
+  /// No description provided for @cloudVersionRecommendCloudDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Cloud server is below the recommended v{target}+ for this App. Some new features or sync improvements may not work as expected.'**
+  String cloudVersionRecommendCloudDesc(String target);
+
+  /// No description provided for @cloudVersionRequireCloudDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Cloud server is below the minimum required v{target}+. Cloud sync is paused to avoid sync errors, while local bookkeeping continues normally.'**
+  String cloudVersionRequireCloudDesc(String target);
+
+  /// No description provided for @cloudVersionRecommendAppDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Cloud server is running a newer version. Update BeeCount App to v{target}+ for the best matched experience.'**
+  String cloudVersionRecommendAppDesc(String target);
+
+  /// No description provided for @cloudVersionRequireAppDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud v{server} requires BeeCount App v{target}+. Cloud sync is paused while local bookkeeping continues normally.'**
+  String cloudVersionRequireAppDesc(String server, String target);
+
+  /// No description provided for @cloudVersionHomeRecommendCloudDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to Cloud v{server}. Upgrade to v{target}+ to match this App version.'**
+  String cloudVersionHomeRecommendCloudDesc(String server, String target);
+
+  /// No description provided for @cloudVersionHomePauseCloudDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud v{server} is below minimum v{target}. Local bookkeeping still works and will sync after upgrading.'**
+  String cloudVersionHomePauseCloudDesc(String server, String target);
+
+  /// No description provided for @cloudVersionHomeRecommendAppDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud is now v{server}. Update BeeCount App to v{target}+ to stay matched.'**
+  String cloudVersionHomeRecommendAppDesc(String server, String target);
+
+  /// No description provided for @cloudVersionHomePauseAppDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud v{server} requires App v{target}+. Local bookkeeping still works and will resume after updating.'**
+  String cloudVersionHomePauseAppDesc(String server, String target);
+
+  /// No description provided for @cloudVersionChipMinCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Min Cloud v{version}+'**
+  String cloudVersionChipMinCloud(String version);
+
+  /// No description provided for @cloudVersionChipRecCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Rec Cloud v{version}+'**
+  String cloudVersionChipRecCloud(String version);
+
+  /// No description provided for @cloudVersionChipMinApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Min App v{version}+'**
+  String cloudVersionChipMinApp(String version);
+
+  /// No description provided for @cloudVersionChipRecApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Rec App v{version}+'**
+  String cloudVersionChipRecApp(String version);
+
+  /// No description provided for @cloudVersionRecheckAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-check'**
+  String get cloudVersionRecheckAction;
+
+  /// No description provided for @cloudVersionUpgradeGuideAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade guide'**
+  String get cloudVersionUpgradeGuideAction;
+
+  /// No description provided for @cloudVersionGoUpdateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update app'**
+  String get cloudVersionGoUpdateAction;
+
+  /// No description provided for @cloudVersionViewAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get cloudVersionViewAction;
+
+  /// No description provided for @cloudVersionDismissAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get cloudVersionDismissAction;
+
+  /// No description provided for @cloudVersionUseOfflineAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Use offline'**
+  String get cloudVersionUseOfflineAction;
+
+  /// No description provided for @cloudVersionBadgeRecommend.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade advised'**
+  String get cloudVersionBadgeRecommend;
+
+  /// No description provided for @cloudVersionBadgeOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Outdated'**
+  String get cloudVersionBadgeOutdated;
+
+  /// No description provided for @cloudVersionBadgeUpdateApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Update app'**
+  String get cloudVersionBadgeUpdateApp;
+
+  /// No description provided for @cloudVersionSyncPausedCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync paused · Upgrade Cloud'**
+  String get cloudVersionSyncPausedCloud;
+
+  /// No description provided for @cloudVersionSyncPausedApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync paused · Update App'**
+  String get cloudVersionSyncPausedApp;
+
+  /// No description provided for @cloudVersionMatchedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched'**
+  String get cloudVersionMatchedShort;
+
+  /// No description provided for @cloudVersionRecheckMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to Cloud v{version}, versions matched'**
+  String cloudVersionRecheckMatched(String version);
+
+  /// No description provided for @cloudVersionRecheckStillMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Versions still mismatch. Please upgrade and try again.'**
+  String get cloudVersionRecheckStillMismatch;
+
+  /// No description provided for @cloudVersionRecheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to reach server. Check your network and try again.'**
+  String get cloudVersionRecheckFailed;
+
+  /// No description provided for @cloudTestSuccessVersionMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected · BeeCount Cloud v{version} (matched with current App)'**
+  String cloudTestSuccessVersionMatched(String version);
+
+  /// No description provided for @cloudTestVersionRecommendCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to BeeCount Cloud v{version}, below recommended v{target}. Upgrading the server is advised, though you can still save and use it.'**
+  String cloudTestVersionRecommendCloud(String version, String target);
+
+  /// No description provided for @cloudTestVersionRequireCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached BeeCount Cloud v{version}, below minimum required v{target}. Please upgrade the server before syncing.'**
+  String cloudTestVersionRequireCloud(String version, String target);
+
+  /// No description provided for @cloudTestVersionRecommendApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to BeeCount Cloud v{version}. This server recommends BeeCount App v{target}+.'**
+  String cloudTestVersionRecommendApp(String version, String target);
+
+  /// No description provided for @cloudTestVersionRequireApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached BeeCount Cloud v{version}, which requires BeeCount App v{target}+. Please update the app before syncing.'**
+  String cloudTestVersionRequireApp(String version, String target);
+
+  /// No description provided for @accountsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your assets & liabilities'**
+  String get accountsEmptyTitle;
+
+  /// No description provided for @accountsEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your everyday accounts to see net worth, balance trends, and multi-currency breakdown.'**
+  String get accountsEmptyDescription;
+
+  /// No description provided for @accountsEmptyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first account'**
+  String get accountsEmptyAction;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -9,6 +9,115 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String agentQueryFlowCount(int count, String flow) {
+    return '$flow · $count transactions';
+  }
+
+  @override
+  String agentQueryOpenBills(String countLabel) {
+    return 'View $countLabel';
+  }
+
+  @override
+  String get agentQueryIncomeAndExpense => 'Income and expenses';
+
+  @override
+  String agentQueryTotalByDate(String date, String flow) {
+    return '$flow this month through $date';
+  }
+
+  @override
+  String get agentQueryBasis => 'Query details';
+
+  @override
+  String agentQueryReading(String scope) {
+    return 'Checking $scope…';
+  }
+
+  @override
+  String agentQueryThisMonthFlow(String flow) {
+    return 'this month’s $flow';
+  }
+
+  @override
+  String agentQueryReady(String countLabel) {
+    return 'Checked $countLabel. Preparing your answer…';
+  }
+
+  @override
+  String get agentQueryReadyPrivate => 'Results ready. Preparing your answer…';
+
+  @override
+  String agentQueryBasisRange(String start, String end) {
+    return '$start – $end';
+  }
+
+  @override
+  String get agentQueryStatsExcluded => 'Excludes internal transfers and bills excluded from statistics';
+
+  @override
+  String get agentQueryStatsIncluded => 'Includes bills marked as excluded from statistics. Internal transfers are excluded.';
+
+  @override
+  String get agentQueryRetained => 'The explanation was interrupted. Your checked results are available.';
+
+  @override
+  String get agentQueryResume => 'Continue explanation';
+
+  @override
+  String get agentQueryRetry => 'Retry query';
+
+  @override
+  String get agentQueryReadFailed => 'The ledger query did not finish';
+
+  @override
+  String get agentEvidenceScope => 'Query scope';
+
+  @override
+  String get agentEvidenceNextPage => 'Next page';
+
+  @override
+  String get agentEvidenceLedgerChanged => 'The active ledger has changed';
+
+  @override
+  String get agentEvidenceBills => 'View related bills';
+
+  @override
+  String agentEvidenceCount(int count) {
+    return '$count matching transactions';
+  }
+
+  @override
+  String get agentEvidenceFirstPage => 'Back to first page';
+
+  @override
+  String get agentEvidenceExcluded => 'What-if exclusions applied';
+
+  @override
+  String get agentDepthAuto => 'Automatic';
+
+  @override
+  String get agentDepthAutoDescription => 'Adjusts to your question. Multi-step reviews can use up to 8 rounds.';
+
+  @override
+  String get agentReceiptUnavailable => 'Some bills on this receipt have been removed from this ledger.';
+
+  @override
+  String get agentReceiptInterrupted => 'Your bills were saved. The rest of the reply was interrupted.';
+
+  @override
+  String get agentReceiptPartlySaved => 'Some entries could not be saved. Only the saved entries are shown.';
+
+  @override
+  String get agentQueryPartial => 'Some requested checks are still pending. You can continue from here.';
+
+  @override
+  String get agentMonthlyReview => 'Review this period';
+
+  @override
+  String get agentMonthlyReviewPrompt => 'Review the period shown in Insights. Compare income, expenses and categories with the previous comparable period, and explain the largest changes.';
+
+  @override
   String get agentActivityPreparing => 'Preparing your answer…';
 
   @override
@@ -509,6 +618,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetToday => 'Today';
+
+  @override
+  String get widgetFrequentCategories => 'Frequent categories';
+
+  @override
+  String get widgetNoFrequentCategories => 'No frequent categories';
+
+  @override
+  String get widgetAccountBalances => 'Account balances';
+
+  @override
+  String get widgetSpendingShare => 'Share of spending';
+
+  @override
+  String get widgetAddExpense => 'Add expense';
 
   @override
   String get widgetQuickAddLabel => 'Add';
@@ -1866,7 +1990,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String mineDownloadResult(Object inserted) {
-    return 'Imported: $inserted records';
+    return 'New transactions: $inserted';
   }
 
   @override
@@ -1966,6 +2090,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mineFeedbackSubtitle => 'Report issues or suggestions';
+
+  @override
+  String get feedbackChooseType => 'Choose a feedback type';
+
+  @override
+  String get feedbackBug => 'Bug report';
+
+  @override
+  String get feedbackQuestion => 'Usage question';
+
+  @override
+  String get feedbackFeature => 'Feature request';
+
+  @override
+  String get feedbackBugHint => 'Report a crash, error, or unexpected result';
+
+  @override
+  String get feedbackQuestionHint => 'Ask how to use an existing feature';
+
+  @override
+  String get feedbackFeatureHint => 'Suggest a new feature or an improvement';
 
   @override
   String get mineHelp => 'Help';
@@ -4348,7 +4493,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetGalleryQuickAddTitle => 'Quick Add';
 
   @override
-  String get widgetGalleryQuickAddDesc => 'One-tap entry for your frequent categories';
+  String get widgetGalleryQuickAddDesc => 'See your frequent categories and tap to add an expense.';
 
   @override
   String get widgetGalleryBudgetDesc => 'Track your budget progress at a glance';
@@ -4393,7 +4538,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get iosWidgetStep3 => 'Search and select \"BeeCount\"';
 
   @override
-  String get iosWidgetStep4 => 'Select medium widget and add to home screen';
+  String get iosWidgetStep4 => 'Choose a size and add the widget to your Home Screen';
 
   @override
   String get androidWidgetStep1 => 'Long press on home screen blank area';
@@ -4411,13 +4556,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutWidget => 'About Widget';
 
   @override
-  String get widgetDescription => 'Widget automatically syncs to display today\'s and this month\'s income and expense data, refreshing every 30 minutes. Data updates immediately when app is opened.';
+  String get widgetDescription => 'Widgets show your latest ledger snapshot. When BeeCount follows the system, the widget can switch its language and appearance on the Home Screen.';
 
   @override
   String get widgetQuickEntryTitle => 'Quick Entry';
 
   @override
-  String get widgetQuickEntryDesc => 'Tap the left side of the widget to quickly add an expense, or tap the right side to add an income. You can also use beecount://new?type=transfer via Shortcuts to quickly start a transfer.';
+  String get widgetQuickEntryDesc => 'On the medium Overview widget, tap the left side to add an expense or the right side to add income. Tap Quick Add to enter an expense. For a transfer, use beecount://new?type=transfer in Shortcuts.';
 
   @override
   String get appName => 'BeeCount';
@@ -5122,6 +5267,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logCenterCopied => 'Copied to clipboard';
 
   @override
+  String get logCenterErrors => 'Errors';
+
+  @override
+  String get logCenterNoErrors => 'No error logs';
+
+  @override
+  String logCenterOtherLogs(int count) {
+    return 'Other log entries: $count';
+  }
+
+  @override
+  String get logCenterNoMatches => 'No logs match these filters';
+
+  @override
+  String get logCenterViewAll => 'View all logs';
+
+  @override
+  String logCenterSearchAll(int count) {
+    return 'Search all logs ($count)';
+  }
+
+  @override
+  String get logCenterResetFilters => 'Reset filters and view all';
+
+  @override
+  String get logShareTitle => 'Share logs';
+
+  @override
+  String logShareScope(int count) {
+    return 'All $count log entries will be shared as recorded.';
+  }
+
+  @override
+  String get logShareOriginalHint => 'Original logs may include email addresses, transaction details or server addresses.';
+
+  @override
+  String get logSharePreview => 'File preview';
+
+  @override
+  String get logShareFullscreen => 'Full screen';
+
+  @override
+  String get logShareSend => 'Share TXT file';
+
+  @override
+  String get logSharePreparing => 'Preparing file…';
+
+  @override
+  String get logShareLoadFailed => 'Couldn’t prepare the log file.';
+
+  @override
+  String get logShareFailed => 'Couldn’t open the share sheet. Retry or save this file.';
+
+  @override
+  String get logShareSaveFile => 'Save file';
+
+  @override
+  String get logShareSaveFailed => 'Couldn’t save the file. You can try again.';
+
+  @override
+  String get logShareSubject => 'BeeCount logs';
+
+  @override
   String get configImportExportTitle => 'Config Import/Export';
 
   @override
@@ -5297,7 +5505,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ledgersConflictDownloadSuccess(int inserted) {
-    return 'Download successful, merged $inserted transactions';
+    return 'Download complete. New transactions: $inserted';
   }
 
   @override
@@ -5506,7 +5714,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiChatClearHistoryDialogTitle => 'Clear Conversation History';
 
   @override
-  String get aiChatClearHistoryDialogContent => 'Are you sure you want to clear all conversation records? This action cannot be undone.';
+  String get aiChatClearHistoryDialogContent => 'Clear the messages in this conversation? Entries you have saved will stay in your ledger.';
 
   @override
   String get aiChatInputHint => 'e.g.: Bought a coffee for \$35';
@@ -5613,6 +5821,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agentRecordIncomplete => 'The transaction details are incomplete. Please include an amount and purpose, then try again.';
+
+  @override
+  String agentRecordChooseSubcategory(String parent, String choices) {
+    return 'No entries were saved. Please add one of these $parent categories to your original request and send it again: $choices.';
+  }
 
   @override
   String agentRecordCreated(int count) {
@@ -7099,6 +7312,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get budgetSetupAction => 'Set up';
 
   @override
+  String cloudSyncPushConflicts(int count) {
+    return 'Cloud retained its version for $count conflicting edit(s).';
+  }
+
+  @override
+  String cloudSyncPushUnconfirmed(int count) {
+    return '$count change(s) have not been confirmed and remain queued.';
+  }
+
+  @override
   String get syncHealthTitle => 'Sync status';
 
   @override
@@ -7171,6 +7394,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncHealthRowUnpushed => 'Pending pushes';
+
+  @override
+  String syncHealthRecentConflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In the past 7 days, Cloud could not accept $count local edits because of version conflicts.',
+      one: 'In the past 7 days, Cloud could not accept 1 local edit because of a version conflict.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String syncHealthValue(int local, int remote) {
@@ -8710,6 +8944,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get v4RecordingMoreCategories => 'More categories';
 
   @override
+  String get v4RecordingCategoryColumns => 'Quick categories per row';
+
+  @override
+  String get v4RecordingCategoryColumnsFour => '4 (default)';
+
+  @override
+  String get v4RecordingCategoryColumnsFive => '5';
+
+  @override
+  String get v4RecordingCategoryColumnsScope => 'Applies to income and expense entry on this device';
+
+  @override
   String get v4RecordingCalculationHint => 'Calculate with + − × ÷';
 
   @override
@@ -9235,10 +9481,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get v4AccountCashflow => 'Account cash flow';
 
   @override
-  String get v4AccountNetFlow => 'Net inflow';
+  String get v4AccountNetIncome => 'Net income';
 
   @override
-  String get v4AccountFlowRules => 'Includes transfers; respects excluded statistics';
+  String get v4AccountStatsExcludeTransfers => 'Transfers are excluded from income and expenses';
 
   @override
   String get v4AccountBalanceRangeNote => 'Current balance is unaffected by the selected range.';
@@ -9594,4 +9840,545 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transactionMoveFailed => 'Could not move the transactions. Check your connection and try again.';
+
+  @override
+  String get cloudRecurringOwner => 'Posted by Cloud';
+
+  @override
+  String get cloudRecurringPausedService => 'Automatic posting is disabled on this server.';
+
+  @override
+  String get cloudRecurringPending => 'Local recurring bills';
+
+  @override
+  String get cloudRecurringWaiting => 'Waiting for sync';
+
+  @override
+  String get cloudRecurringReview => 'Review';
+
+  @override
+  String get cloudRecurringSimilar => 'A similar Cloud rule exists. Link it or keep both.';
+
+  @override
+  String get cloudRecurringInvalid => 'Check the linked category, account and schedule.';
+
+  @override
+  String get cloudRecurringAdopt => 'Transfer to Cloud';
+
+  @override
+  String get cloudRecurringCreateSeparate => 'Create a separate Cloud rule';
+
+  @override
+  String get cloudRecurringLink => 'Select the matching Cloud rule, or create a separate one.';
+
+  @override
+  String get cloudRecurringConflict => 'This rule has changed or is being posted. Review the latest version.';
+
+  @override
+  String get cloudRecurringUpgrade => 'Cannot load recurring rules for this ledger. Sync the ledger and check that the server supports recurring rules.';
+
+  @override
+  String get cloudRecurringCached => 'Offline · Showing cached rules. Cloud continues using the last confirmed schedule.';
+
+  @override
+  String get cloudRecurringDraft => 'Local draft awaiting submission';
+
+  @override
+  String get cloudRecurringSaveDraft => 'Save draft';
+
+  @override
+  String get cloudRecurringName => 'Rule name';
+
+  @override
+  String get cloudRecurringZone => 'Rule time zone';
+
+  @override
+  String get cloudRecurringConfirm => 'Confirm the posting dates to save this rule to Cloud.';
+
+  @override
+  String get cloudRecurringDistinct => 'Confirm this is a separate recurring bill';
+
+  @override
+  String get cloudRecurringConflictDraft => 'Edit the latest rule';
+
+  @override
+  String get cloudRecurringManualReview => 'This local copy has edits or attachments. Review both entries before removing the duplicate.';
+
+  @override
+  String get cloudRecurringDeletedHistory => 'A cloud transaction was deleted in the following history. Confirm to remove its local copy as well.';
+
+  @override
+  String get cloudRecurringKeepCloud => 'These periods already have a transaction. Keep the confirmed one and remove its unsubmitted local copy.';
+
+  @override
+  String get cloudRecurringDraftChanges => 'Changes in your draft';
+
+  @override
+  String get cloudRecurringWeekDay => 'Day of week';
+
+  @override
+  String get cloudRecurringYearMonth => 'Month';
+
+  @override
+  String get cloudRecurringSyncFirst => 'Sync this ledger before transferring its rules.';
+
+  @override
+  String get aiChatNavigation => 'Conversation options';
+
+  @override
+  String get aiChatNew => 'New conversation';
+
+  @override
+  String get aiChatHistory => 'Past conversations';
+
+  @override
+  String get aiChatNoHistory => 'No earlier conversations in this ledger yet.';
+
+  @override
+  String get aiChatPermissionsDepth => 'Permissions and execution depth';
+
+  @override
+  String get aiChatClearCurrent => 'Clear this conversation';
+
+  @override
+  String get aiChatAnswerActions => 'Answer options';
+
+  @override
+  String get aiChatCopyAnswer => 'Copy answer';
+
+  @override
+  String get aiChatAskAgain => 'Ask again';
+
+  @override
+  String get aiChatRepeatQuery => 'Run with the same filters';
+
+  @override
+  String aiChatCheckedCount(int count) {
+    return 'Checked $count ledger queries';
+  }
+
+  @override
+  String get aiChatQueryProcess => 'Execution details';
+
+  @override
+  String get aiChatWriteAccess => 'Bookkeeping permission';
+
+  @override
+  String get aiChatWriteQuestion => 'Save this entry to your ledger?';
+
+  @override
+  String get aiChatConfirmWrite => 'Confirm entry';
+
+  @override
+  String get aiChatWriteCancelled => 'Cancelled. No entry was saved.';
+
+  @override
+  String get aiChatInterrupted => 'Answer interrupted';
+
+  @override
+  String get aiChatStopped => 'Answer stopped';
+
+  @override
+  String get aiChatHiddenMessage => 'Message hidden in privacy mode';
+
+  @override
+  String get aiChatReceiptView => 'View this entry';
+
+  @override
+  String get aiChatReplyDetails => 'Read the full answer';
+
+  @override
+  String get agentAnswerIncomeExpense => 'Income and expenses';
+
+  @override
+  String agentAnswerMonthBalance(String month) {
+    return '$month balance';
+  }
+
+  @override
+  String get agentAnswerAccountBreakdown => 'Spending by account';
+
+  @override
+  String get agentAnswerLowerExpense => 'Spent less than the previous period';
+
+  @override
+  String get agentAnswerHigherExpense => 'Spent more than the previous period';
+
+  @override
+  String get agentAnswerEqualExpense => 'Spending matched the previous period';
+
+  @override
+  String get agentAnswerUnassignedAccount => 'No account assigned';
+
+  @override
+  String agentAnswerTransferNote(int count) {
+    return '$count internal transfers excluded from income and expenses.';
+  }
+
+  @override
+  String get agentAnswerFrozenBill => 'Bill at the time of the answer';
+
+  @override
+  String get agentAnswerCurrentBill => 'View current bill';
+
+  @override
+  String get agentAnswerBillChanged => 'The bill has changed since this answer.';
+
+  @override
+  String get agentAnswerBillGone => 'The original bill is no longer in this ledger. Its recorded values are shown here.';
+
+  @override
+  String get agentAnswerCurrentAmount => 'Current amount';
+
+  @override
+  String get agentAnswerCurrentAccount => 'Current account';
+
+  @override
+  String get agentAnswerLegacyEvidence => 'This older answer saved its filters only. You can use them to look up the current bills.';
+
+  @override
+  String get agentAnswerLookupCurrent => 'Look up current bills';
+
+  @override
+  String get agentAnswerCurrentResults => 'Current bills matching the original filters';
+
+  @override
+  String get agentAnswerSnapshotUnavailable => 'The saved evidence could not be read.';
+
+  @override
+  String get aiChatStartTitle => 'What would you like to explore?';
+
+  @override
+  String get aiChatStartExpense => 'Spending this period';
+
+  @override
+  String aiChatStartExpenseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count expenses',
+      one: '1 expense',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get aiChatStartTrend => 'Spending trend';
+
+  @override
+  String get aiChatStartReview => 'Review this period';
+
+  @override
+  String aiChatStartReviewPrompt(String start, String end) {
+    return 'Review the income and spending in this ledger from $start through $end.';
+  }
+
+  @override
+  String get aiChatStartTopics => 'You could also ask';
+
+  @override
+  String get aiChatStartFood => 'Which accounts paid for dining?';
+
+  @override
+  String aiChatStartFoodPrompt(String start, String end) {
+    return 'Which accounts paid for dining in this ledger from $start through $end, and how much did each spend?';
+  }
+
+  @override
+  String get aiChatStartCompare => 'How did spending change from the previous period?';
+
+  @override
+  String aiChatStartComparePrompt(String start, String end) {
+    return 'Compare spending in this ledger from $start through $end with the corresponding dates in the previous period.';
+  }
+
+  @override
+  String get aiChatStartShopping => 'How much went to shopping?';
+
+  @override
+  String aiChatStartShoppingPrompt(String start, String end) {
+    return 'How much did this ledger spend on shopping from $start through $end?';
+  }
+
+  @override
+  String get aiChatStartRecord => 'Record a lunch expense';
+
+  @override
+  String get aiChatStartRecordDraft => 'Record a lunch expense of ';
+
+  @override
+  String get aiChatStartNoBills => 'Start with your first transaction';
+
+  @override
+  String get aiChatStartNoBillsDetail => 'This ledger has no transactions yet. Enter an amount and what it was for to record your first expense.';
+
+  @override
+  String get aiChatStartNoModel => 'Select a text model first';
+
+  @override
+  String get aiChatStartNoModelDetail => 'Connect a text service so the assistant can understand your questions and use ledger tools.';
+
+  @override
+  String get aiChatStartModelSettings => 'Open AI service settings';
+
+  @override
+  String get aiChatStartLoadError => 'The ledger overview could not load';
+
+  @override
+  String get aiChatStartLoading => 'Loading your ledger…';
+
+  @override
+  String get aiChatStartQuickActions => 'Quick actions';
+
+  @override
+  String get aiChatComposerHint => 'Ask about your ledger…';
+
+  @override
+  String get aiChatRetryAnswer => 'Retry';
+
+  @override
+  String get aiChatPreviousPeriod => 'What about last month?';
+
+  @override
+  String get aiChatDiningAccounts => 'Dining by account';
+
+  @override
+  String agentAnswerSnapshotLimit(int saved, int total) {
+    return 'Saved the latest $saved of $total matching bills at the time of the answer.';
+  }
+
+  @override
+  String get aiChatComposerUnconfigured => 'Set up a text model to ask…';
+
+  @override
+  String get aiChatAssistantName => 'AI Assistant';
+
+  @override
+  String skinCollectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-skin collection',
+      one: '1-skin collection',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String skinOwnedCollectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skins',
+      one: '1 skin',
+    );
+    return 'Owned · $_temp0';
+  }
+
+  @override
+  String skinUnlockPack(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skins',
+      one: '1 skin',
+    );
+    return 'Unlock $_temp0 · $price';
+  }
+
+  @override
+  String skinRestoreOwned(String names) {
+    return 'Purchases restored for $names.';
+  }
+
+  @override
+  String skinRestoreMissingPack(String name) {
+    return 'No purchase was found for $name. Check with the Apple Account used to buy it.';
+  }
+
+  @override
+  String get skinRedeemDetails => 'Enter an offer code in the App Store sheet to unlock the collection it covers.';
+
+  @override
+  String get skinPreviewExpand => 'Full-screen preview';
+
+  @override
+  String get skinPreviewLedger => 'Sample ledger';
+
+  @override
+  String get skinPreviewLight => 'Light';
+
+  @override
+  String get skinPreviewDark => 'Dark';
+
+  @override
+  String get skinPreviewLunch => 'Lunch';
+
+  @override
+  String get skinPreviewMetro => 'Subway';
+
+  @override
+  String get skinPreviewCoffee => 'Coffee';
+
+  @override
+  String get skinPreviewIncome => 'Freelance income';
+
+  @override
+  String get cloudVersionRecommendCloudTitle => 'Upgrade BeeCount Cloud';
+
+  @override
+  String get cloudVersionRequireCloudTitle => 'BeeCount Cloud Upgrade Required';
+
+  @override
+  String get cloudVersionRecommendAppTitle => 'Update BeeCount App';
+
+  @override
+  String get cloudVersionRequireAppTitle => 'BeeCount App Update Required';
+
+  @override
+  String get cloudVersionHomePauseCloudTitle => 'Sync Paused · Upgrade Cloud';
+
+  @override
+  String get cloudVersionHomePauseAppTitle => 'Sync Paused · Update App';
+
+  @override
+  String cloudVersionRecommendCloudDesc(String target) {
+    return 'Your Cloud server is below the recommended v$target+ for this App. Some new features or sync improvements may not work as expected.';
+  }
+
+  @override
+  String cloudVersionRequireCloudDesc(String target) {
+    return 'Your Cloud server is below the minimum required v$target+. Cloud sync is paused to avoid sync errors, while local bookkeeping continues normally.';
+  }
+
+  @override
+  String cloudVersionRecommendAppDesc(String target) {
+    return 'Your Cloud server is running a newer version. Update BeeCount App to v$target+ for the best matched experience.';
+  }
+
+  @override
+  String cloudVersionRequireAppDesc(String server, String target) {
+    return 'Cloud v$server requires BeeCount App v$target+. Cloud sync is paused while local bookkeeping continues normally.';
+  }
+
+  @override
+  String cloudVersionHomeRecommendCloudDesc(String server, String target) {
+    return 'Connected to Cloud v$server. Upgrade to v$target+ to match this App version.';
+  }
+
+  @override
+  String cloudVersionHomePauseCloudDesc(String server, String target) {
+    return 'Cloud v$server is below minimum v$target. Local bookkeeping still works and will sync after upgrading.';
+  }
+
+  @override
+  String cloudVersionHomeRecommendAppDesc(String server, String target) {
+    return 'Cloud is now v$server. Update BeeCount App to v$target+ to stay matched.';
+  }
+
+  @override
+  String cloudVersionHomePauseAppDesc(String server, String target) {
+    return 'Cloud v$server requires App v$target+. Local bookkeeping still works and will resume after updating.';
+  }
+
+  @override
+  String cloudVersionChipMinCloud(String version) {
+    return 'Min Cloud v$version+';
+  }
+
+  @override
+  String cloudVersionChipRecCloud(String version) {
+    return 'Rec Cloud v$version+';
+  }
+
+  @override
+  String cloudVersionChipMinApp(String version) {
+    return 'Min App v$version+';
+  }
+
+  @override
+  String cloudVersionChipRecApp(String version) {
+    return 'Rec App v$version+';
+  }
+
+  @override
+  String get cloudVersionRecheckAction => 'Re-check';
+
+  @override
+  String get cloudVersionUpgradeGuideAction => 'Upgrade guide';
+
+  @override
+  String get cloudVersionGoUpdateAction => 'Update app';
+
+  @override
+  String get cloudVersionViewAction => 'Details';
+
+  @override
+  String get cloudVersionDismissAction => 'Got it';
+
+  @override
+  String get cloudVersionUseOfflineAction => 'Use offline';
+
+  @override
+  String get cloudVersionBadgeRecommend => 'Upgrade advised';
+
+  @override
+  String get cloudVersionBadgeOutdated => 'Outdated';
+
+  @override
+  String get cloudVersionBadgeUpdateApp => 'Update app';
+
+  @override
+  String get cloudVersionSyncPausedCloud => 'Sync paused · Upgrade Cloud';
+
+  @override
+  String get cloudVersionSyncPausedApp => 'Sync paused · Update App';
+
+  @override
+  String get cloudVersionMatchedShort => 'Matched';
+
+  @override
+  String cloudVersionRecheckMatched(String version) {
+    return 'Connected to Cloud v$version, versions matched';
+  }
+
+  @override
+  String get cloudVersionRecheckStillMismatch => 'Versions still mismatch. Please upgrade and try again.';
+
+  @override
+  String get cloudVersionRecheckFailed => 'Unable to reach server. Check your network and try again.';
+
+  @override
+  String cloudTestSuccessVersionMatched(String version) {
+    return 'Connected · BeeCount Cloud v$version (matched with current App)';
+  }
+
+  @override
+  String cloudTestVersionRecommendCloud(String version, String target) {
+    return 'Connected to BeeCount Cloud v$version, below recommended v$target. Upgrading the server is advised, though you can still save and use it.';
+  }
+
+  @override
+  String cloudTestVersionRequireCloud(String version, String target) {
+    return 'Reached BeeCount Cloud v$version, below minimum required v$target. Please upgrade the server before syncing.';
+  }
+
+  @override
+  String cloudTestVersionRecommendApp(String version, String target) {
+    return 'Connected to BeeCount Cloud v$version. This server recommends BeeCount App v$target+.';
+  }
+
+  @override
+  String cloudTestVersionRequireApp(String version, String target) {
+    return 'Reached BeeCount Cloud v$version, which requires BeeCount App v$target+. Please update the app before syncing.';
+  }
+
+  @override
+  String get accountsEmptyTitle => 'Track your assets & liabilities';
+
+  @override
+  String get accountsEmptyDescription => 'Add your everyday accounts to see net worth, balance trends, and multi-currency breakdown.';
+
+  @override
+  String get accountsEmptyAction => 'Add your first account';
 }

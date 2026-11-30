@@ -156,6 +156,11 @@ class Transactions extends Table {
 }
 
 class RecurringTransactions extends Table {
+  /// A persisted handoff freezes this local template before the first network request.
+  TextColumn get cloudHandoffKey => text().nullable()();
+  TextColumn get cloudHandoffScope => text().nullable()();
+  TextColumn get cloudHandoffIssue => text().nullable()();
+  TextColumn get cloudRuleId => text().nullable()();
   IntColumn get id => integer().autoIncrement()();
   IntColumn get ledgerId => integer()();
   TextColumn get type => text()(); // expense / income / transfer
@@ -194,7 +199,7 @@ class RecurringTransactions extends Table {
 // AI 对话表
 class Conversations extends Table {
   IntColumn get id => integer().autoIncrement()();
-  @Deprecated('对话已改为全局，不再与账本关联')
+  /// Older global conversations are adopted on first access.
   IntColumn get ledgerId => integer().nullable()();
   TextColumn get title => text().withDefault(const Constant('AI对话'))();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
@@ -283,7 +288,13 @@ class LocalChanges extends Table {
   TextColumn get entitySyncId => text()(); // 实体的 syncId (UUID)
   IntColumn get ledgerId => integer()(); // 关联账本ID
   TextColumn get action => text()(); // create/update/delete
-  TextColumn get payloadJson => text().nullable()(); // 变更后的完整 JSON
+  TextColumn get payloadJson => text().nullable()(); // 本地保存时记录的字段补丁
+  TextColumn get operationId => text().nullable()();
+  IntColumn get writeMicros => integer().nullable()();
+  TextColumn get wireJson => text().nullable()(); // 已发送内容，重试和冲突核对共用
+  TextColumn get deferredJson => text().nullable()(); // 待传期间收到的最新远端事件
+  IntColumn get confirmedChangeId => integer().nullable()();
+  TextColumn get receiptScope => text().nullable()();
   DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
   DateTimeColumn get pushedAt => dateTime().nullable()(); // 非null表示已推送
 }
@@ -521,7 +532,7 @@ class BeeDatabase extends _$BeeDatabase {
   BeeDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
-  int get schemaVersion => 34; // v34: 跨账本移动待确认记录
+  int get schemaVersion => 37;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -1272,6 +1283,29 @@ class BeeDatabase extends _$BeeDatabase {
             await _createTableIfMissing(
                 migrator, 'pending_transaction_moves', pendingTransactionMoves);
           }
+          if (from < 35) {
+            for (final name in [
+              'cloud_handoff_key',
+              'cloud_handoff_scope',
+              'cloud_rule_id'
+            ]) {
+              await _addColumnIfMissing('recurring_transactions', name,
+                  'ALTER TABLE recurring_transactions ADD COLUMN $name TEXT;');
+            }
+          }
+          if (from < 36) {
+            await _addColumnIfMissing('recurring_transactions', 'cloud_handoff_issue',
+                'ALTER TABLE recurring_transactions ADD COLUMN cloud_handoff_issue TEXT;');
+          }
+          if (from < 37) {
+            for (final column in const {
+              'operation_id': 'TEXT', 'write_micros': 'INTEGER', 'wire_json': 'TEXT',
+              'deferred_json': 'TEXT', 'confirmed_change_id': 'INTEGER', 'receipt_scope': 'TEXT',
+            }.entries) {
+              await _addColumnIfMissing('local_changes', column.key,
+                  'ALTER TABLE local_changes ADD COLUMN ${column.key} ${column.value}');
+            }
+          }
         },
         onCreate: (m) async {
           await m.createAll();
@@ -1288,6 +1322,8 @@ class BeeDatabase extends _$BeeDatabase {
   /// without changing their rows, constraints or schema version.
   Future<void> _ensureQueryIndexes() async {
     for (final ddl in const [
+      'CREATE INDEX IF NOT EXISTS idx_local_changes_entity '
+          'ON local_changes(entity_type, entity_sync_id, id)',
       'CREATE INDEX IF NOT EXISTS idx_transaction_tags_transaction '
           'ON transaction_tags(transaction_id)',
       'CREATE INDEX IF NOT EXISTS idx_transaction_tags_tag '

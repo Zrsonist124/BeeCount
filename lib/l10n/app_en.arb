@@ -1,5 +1,101 @@
 {
+  "agentQueryFlowCount": "{flow} · {count} transactions",
+  "@agentQueryFlowCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "flow": {
+        "type": "String"
+      }
+    }
+  },
+  "agentQueryOpenBills": "View {countLabel}",
+  "@agentQueryOpenBills": {
+    "placeholders": {
+      "countLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "agentQueryIncomeAndExpense": "Income and expenses",
+  "agentQueryTotalByDate": "{flow} this month through {date}",
+  "@agentQueryTotalByDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "flow": {
+        "type": "String"
+      }
+    }
+  },
+  "agentQueryBasis": "Query details",
+  "agentQueryReading": "Checking {scope}…",
+  "@agentQueryReading": {
+    "placeholders": {
+      "scope": {
+        "type": "String"
+      }
+    }
+  },
+  "agentQueryThisMonthFlow": "this month’s {flow}",
+  "@agentQueryThisMonthFlow": {
+    "placeholders": {
+      "flow": {
+        "type": "String"
+      }
+    }
+  },
+  "agentQueryReady": "Checked {countLabel}. Preparing your answer…",
+  "@agentQueryReady": {
+    "placeholders": {
+      "countLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "agentQueryReadyPrivate": "Results ready. Preparing your answer…",
+  "agentQueryBasisRange": "{start} – {end}",
+  "@agentQueryBasisRange": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "agentQueryStatsExcluded": "Excludes internal transfers and bills excluded from statistics",
+  "agentQueryStatsIncluded": "Includes bills marked as excluded from statistics. Internal transfers are excluded.",
+  "agentQueryRetained": "The explanation was interrupted. Your checked results are available.",
+  "agentQueryResume": "Continue explanation",
+  "agentQueryRetry": "Retry query",
+  "agentQueryReadFailed": "The ledger query did not finish",
+  "agentEvidenceScope": "Query scope",
+  "agentEvidenceNextPage": "Next page",
+  "agentEvidenceLedgerChanged": "The active ledger has changed",
+  "agentEvidenceBills": "View related bills",
+  "agentEvidenceCount": "{count} matching transactions",
+  "agentEvidenceFirstPage": "Back to first page",
+  "agentEvidenceExcluded": "What-if exclusions applied",
+  "@agentEvidenceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "@@locale": "en",
+  "agentDepthAuto": "Automatic",
+  "agentDepthAutoDescription": "Adjusts to your question. Multi-step reviews can use up to 8 rounds.",
+  "agentReceiptUnavailable": "Some bills on this receipt have been removed from this ledger.",
+  "agentReceiptInterrupted": "Your bills were saved. The rest of the reply was interrupted.",
+  "agentReceiptPartlySaved": "Some entries could not be saved. Only the saved entries are shown.",
+  "agentQueryPartial": "Some requested checks are still pending. You can continue from here.",
+  "agentMonthlyReview": "Review this period",
+  "agentMonthlyReviewPrompt": "Review the period shown in Insights. Compare income, expenses and categories with the previous comparable period, and explain the largest changes.",
   "agentActivityPreparing": "Preparing your answer…",
   "agentActivityAwaitingModel": "Waiting for the model…",
   "agentActivityThinking": "Model is thinking…",
@@ -309,6 +405,11 @@
   "widgetMonthIncome": "Month's Income",
   "widgetMonthSuffix": "",
   "widgetToday": "Today",
+  "widgetFrequentCategories": "Frequent categories",
+  "widgetNoFrequentCategories": "No frequent categories",
+  "widgetAccountBalances": "Account balances",
+  "widgetSpendingShare": "Share of spending",
+  "widgetAddExpense": "Add expense",
   "widgetQuickAddLabel": "Add",
   "widgetBudgetTotal": "Total",
   "widgetBudgetRemaining": "Left",
@@ -915,7 +1016,7 @@
   "mineDownloadTitle": "Download & Sync",
   "mineDownloadNeedCloudService": "Available in cloud service mode only",
   "mineDownloadComplete": "Sync Complete",
-  "mineDownloadResult": "Imported: {inserted} records",
+  "mineDownloadResult": "New transactions: {inserted}",
   "mineLoginTitle": "Login",
   "mineLoginSubtitle": "Only needed for sync",
   "cloudReloginTitle": "Re-login",
@@ -948,6 +1049,13 @@
   "mineUpdateDownload": "Download Update",
   "mineFeedback": "Feedback",
   "mineFeedbackSubtitle": "Report issues or suggestions",
+  "feedbackChooseType": "Choose a feedback type",
+  "feedbackBug": "Bug report",
+  "feedbackQuestion": "Usage question",
+  "feedbackFeature": "Feature request",
+  "feedbackBugHint": "Report a crash, error, or unexpected result",
+  "feedbackQuestionHint": "Ask how to use an existing feature",
+  "feedbackFeatureHint": "Suggest a new feature or an improvement",
   "mineHelp": "Help",
   "helpCenterOpenInBrowser": "Open in browser",
   "helpCenterLoadFailed": "Failed to load. Please check your network.",
@@ -1975,7 +2083,7 @@
   "widgetGalleryGlanceDesc": "Today's and this month's income and expenses at a glance",
   "widgetGalleryNetWorthDesc": "Total assets, liabilities and net worth trend",
   "widgetGalleryQuickAddTitle": "Quick Add",
-  "widgetGalleryQuickAddDesc": "One-tap entry for your frequent categories",
+  "widgetGalleryQuickAddDesc": "See your frequent categories and tap to add an expense.",
   "widgetGalleryBudgetDesc": "Track your budget progress at a glance",
   "widgetGalleryRecentDesc": "See your latest transactions",
   "widgetGalleryDashboardTitle": "Dashboard",
@@ -1990,15 +2098,15 @@
   "iosWidgetStep1": "Long press on home screen blank area to enter edit mode",
   "iosWidgetStep2": "Tap the \"+\" button in upper left corner",
   "iosWidgetStep3": "Search and select \"BeeCount\"",
-  "iosWidgetStep4": "Select medium widget and add to home screen",
+  "iosWidgetStep4": "Choose a size and add the widget to your Home Screen",
   "androidWidgetStep1": "Long press on home screen blank area",
   "androidWidgetStep2": "Select \"Widgets\"",
   "androidWidgetStep3": "Find and long press \"BeeCount\" widget",
   "androidWidgetStep4": "Drag to suitable position on home screen",
   "aboutWidget": "About Widget",
-  "widgetDescription": "Widget automatically syncs to display today's and this month's income and expense data, refreshing every 30 minutes. Data updates immediately when app is opened.",
+  "widgetDescription": "Widgets show your latest ledger snapshot. When BeeCount follows the system, the widget can switch its language and appearance on the Home Screen.",
   "widgetQuickEntryTitle": "Quick Entry",
-  "widgetQuickEntryDesc": "Tap the left side of the widget to quickly add an expense, or tap the right side to add an income. You can also use beecount://new?type=transfer via Shortcuts to quickly start a transfer.",
+  "widgetQuickEntryDesc": "On the medium Overview widget, tap the left side to add an expense or the right side to add income. Tap Quick Add to enter an expense. For a transfer, use beecount://new?type=transfer in Shortcuts.",
   "appName": "BeeCount",
   "monthSuffix": "",
   "todayExpense": "Today's Expense",
@@ -2334,6 +2442,46 @@
   "logCenterClearConfirmMessage": "Are you sure you want to clear all logs? This action cannot be undone.",
   "logCenterCleared": "Logs cleared",
   "logCenterCopied": "Copied to clipboard",
+  "logCenterErrors": "Errors",
+  "logCenterNoErrors": "No error logs",
+  "logCenterOtherLogs": "Other log entries: {count}",
+  "@logCenterOtherLogs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logCenterNoMatches": "No logs match these filters",
+  "logCenterViewAll": "View all logs",
+  "logCenterSearchAll": "Search all logs ({count})",
+  "@logCenterSearchAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logCenterResetFilters": "Reset filters and view all",
+  "logShareTitle": "Share logs",
+  "logShareScope": "All {count} log entries will be shared as recorded.",
+  "@logShareScope": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logShareOriginalHint": "Original logs may include email addresses, transaction details or server addresses.",
+  "logSharePreview": "File preview",
+  "logShareFullscreen": "Full screen",
+  "logShareSend": "Share TXT file",
+  "logSharePreparing": "Preparing file…",
+  "logShareLoadFailed": "Couldn’t prepare the log file.",
+  "logShareFailed": "Couldn’t open the share sheet. Retry or save this file.",
+  "logShareSaveFile": "Save file",
+  "logShareSaveFailed": "Couldn’t save the file. You can try again.",
+  "logShareSubject": "BeeCount logs",
   "configImportExportTitle": "Config Import/Export",
   "configImportExportSubtitle": "Backup and restore app configurations",
   "configImportExportInfoTitle": "Feature Description",
@@ -2430,7 +2578,7 @@
   "ledgersConflictUploading": "Uploading...",
   "ledgersConflictDownloading": "Downloading...",
   "ledgersConflictUploadSuccess": "Upload successful",
-  "ledgersConflictDownloadSuccess": "Download successful, merged {inserted} transactions",
+  "ledgersConflictDownloadSuccess": "Download complete. New transactions: {inserted}",
   "@ledgersConflictDownloadSuccess": {
     "placeholders": {
       "inserted": {
@@ -2538,7 +2686,7 @@
   "aiChatTitle": "AI Assistant",
   "aiChatClearHistory": "Clear History",
   "aiChatClearHistoryDialogTitle": "Clear Conversation History",
-  "aiChatClearHistoryDialogContent": "Are you sure you want to clear all conversation records? This action cannot be undone.",
+  "aiChatClearHistoryDialogContent": "Clear the messages in this conversation? Entries you have saved will stay in your ledger.",
   "aiChatInputHint": "e.g.: Bought a coffee for $35",
   "aiQuickCommandsTitle": "Try a task",
   "agentSuggestionOverviewTitle": "This month's totals",
@@ -2587,6 +2735,13 @@
   "agentNativeToolsUnsupported": "This model can chat normally, but it does not support the native tool calls required to read or change ledger data. Open Settings > AI Settings > Provider Management to test or switch models.",
   "agentTurnTimedOut": "The AI response timed out. Please try again shortly.",
   "agentRecordIncomplete": "The transaction details are incomplete. Please include an amount and purpose, then try again.",
+  "agentRecordChooseSubcategory": "No entries were saved. Please add one of these {parent} categories to your original request and send it again: {choices}.",
+  "@agentRecordChooseSubcategory": {
+    "placeholders": {
+      "parent": { "type": "String" },
+      "choices": { "type": "String" }
+    }
+  },
   "agentRecordCreated": "Created {count, plural, =1{1 transaction} other{{count} transactions}}.",
   "@agentRecordCreated": {
     "placeholders": {
@@ -3319,6 +3474,10 @@
   "budgetManagementDesc": "Set monthly budget and control spending",
   "budgetSetupHint": "Set a budget to control monthly spending",
   "budgetSetupAction": "Set up",
+  "cloudSyncPushConflicts": "Cloud retained its version for {count} conflicting edit(s).",
+  "@cloudSyncPushConflicts": {"placeholders": {"count": {"type": "int"}}},
+  "cloudSyncPushUnconfirmed": "{count} change(s) have not been confirmed and remain queued.",
+  "@cloudSyncPushUnconfirmed": {"placeholders": {"count": {"type": "int"}}},
   "syncHealthTitle": "Sync status",
   "cloudSyncHelpTitle": "How sync works · Why it sometimes stalls",
   "cloudSyncHelpModesTitle": "Three sync modes",
@@ -3350,6 +3509,8 @@
   "syncHealthRowCategory": "Categories",
   "syncHealthRowTag": "Tags",
   "syncHealthRowUnpushed": "Pending pushes",
+  "syncHealthRecentConflicts": "{count, plural, =1{In the past 7 days, Cloud could not accept 1 local edit because of a version conflict.} other{In the past 7 days, Cloud could not accept {count} local edits because of version conflicts.}}",
+  "@syncHealthRecentConflicts": {"placeholders": {"count": {"type": "int"}}},
   "syncHealthValue": "Local {local} · Cloud {remote}",
   "@syncHealthValue": {
     "placeholders": {
@@ -4453,6 +4614,10 @@
   "transactionReceiptUnavailable": "Unable to generate a receipt. Check that this transaction still exists.",
   "transactionReceiptShareFailed": "Unable to share. Please try again.",
   "v4RecordingMoreCategories": "More categories",
+  "v4RecordingCategoryColumns": "Quick categories per row",
+  "v4RecordingCategoryColumnsFour": "4 (default)",
+  "v4RecordingCategoryColumnsFive": "5",
+  "v4RecordingCategoryColumnsScope": "Applies to income and expense entry on this device",
   "v4RecordingCalculationHint": "Calculate with + − × ÷",
   "v4RecordingSaveNext": "Save & add another",
   "v4RecordingClearAmount": "Clear amount",
@@ -4729,8 +4894,8 @@
   "v4AccountIncluded": "Included",
   "v4AccountLinkedBooks": "Related ledgers",
   "v4AccountCashflow": "Account cash flow",
-  "v4AccountNetFlow": "Net inflow",
-  "v4AccountFlowRules": "Includes transfers; respects excluded statistics",
+  "v4AccountNetIncome": "Net income",
+  "v4AccountStatsExcludeTransfers": "Transfers are excluded from income and expenses",
   "v4AccountBalanceRangeNote": "Current balance is unaffected by the selected range.",
   "v4AccountNoTrend": "No historical records in this range",
   "v4AccountNoPeer": "Add another account in this currency before transferring.",
@@ -4984,5 +5149,423 @@
         "type": "int"
       }
     }
-  }
+  },
+  "cloudRecurringOwner": "Posted by Cloud",
+  "cloudRecurringPausedService": "Automatic posting is disabled on this server.",
+  "cloudRecurringPending": "Local recurring bills",
+  "cloudRecurringWaiting": "Waiting for sync",
+  "cloudRecurringReview": "Review",
+  "cloudRecurringSimilar": "A similar Cloud rule exists. Link it or keep both.",
+  "cloudRecurringInvalid": "Check the linked category, account and schedule.",
+  "cloudRecurringAdopt": "Transfer to Cloud",
+  "cloudRecurringCreateSeparate": "Create a separate Cloud rule",
+  "cloudRecurringLink": "Select the matching Cloud rule, or create a separate one.",
+  "cloudRecurringConflict": "This rule has changed or is being posted. Review the latest version.",
+  "cloudRecurringUpgrade": "Cannot load recurring rules for this ledger. Sync the ledger and check that the server supports recurring rules.",
+  "cloudRecurringCached": "Offline · Showing cached rules. Cloud continues using the last confirmed schedule.",
+  "cloudRecurringDraft": "Local draft awaiting submission",
+  "cloudRecurringSaveDraft": "Save draft",
+  "cloudRecurringName": "Rule name",
+  "cloudRecurringZone": "Rule time zone",
+  "cloudRecurringConfirm": "Confirm the posting dates to save this rule to Cloud.",
+  "cloudRecurringDistinct": "Confirm this is a separate recurring bill",
+  "cloudRecurringConflictDraft": "Edit the latest rule",
+  "cloudRecurringManualReview": "This local copy has edits or attachments. Review both entries before removing the duplicate.",
+  "cloudRecurringDeletedHistory": "A cloud transaction was deleted in the following history. Confirm to remove its local copy as well.",
+  "cloudRecurringKeepCloud": "These periods already have a transaction. Keep the confirmed one and remove its unsubmitted local copy.",
+  "cloudRecurringDraftChanges": "Changes in your draft",
+  "cloudRecurringWeekDay": "Day of week",
+  "cloudRecurringYearMonth": "Month",
+  "cloudRecurringSyncFirst": "Sync this ledger before transferring its rules.",
+  "aiChatNavigation": "Conversation options",
+  "aiChatNew": "New conversation",
+  "aiChatHistory": "Past conversations",
+  "aiChatNoHistory": "No earlier conversations in this ledger yet.",
+  "aiChatPermissionsDepth": "Permissions and execution depth",
+  "aiChatClearCurrent": "Clear this conversation",
+  "aiChatAnswerActions": "Answer options",
+  "aiChatCopyAnswer": "Copy answer",
+  "aiChatAskAgain": "Ask again",
+  "aiChatRepeatQuery": "Run with the same filters",
+  "aiChatCheckedCount": "Checked {count} ledger queries",
+  "@aiChatCheckedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiChatQueryProcess": "Execution details",
+  "aiChatWriteAccess": "Bookkeeping permission",
+  "aiChatWriteQuestion": "Save this entry to your ledger?",
+  "aiChatConfirmWrite": "Confirm entry",
+  "aiChatWriteCancelled": "Cancelled. No entry was saved.",
+  "aiChatInterrupted": "Answer interrupted",
+  "aiChatStopped": "Answer stopped",
+  "aiChatHiddenMessage": "Message hidden in privacy mode",
+  "aiChatReceiptView": "View this entry",
+  "aiChatReplyDetails": "Read the full answer",
+  "agentAnswerIncomeExpense": "Income and expenses",
+  "agentAnswerMonthBalance": "{month} balance",
+  "@agentAnswerMonthBalance": {
+    "placeholders": {
+      "month": { "type": "String" }
+    }
+  },
+  "agentAnswerAccountBreakdown": "Spending by account",
+  "agentAnswerLowerExpense": "Spent less than the previous period",
+  "agentAnswerHigherExpense": "Spent more than the previous period",
+  "agentAnswerEqualExpense": "Spending matched the previous period",
+  "agentAnswerUnassignedAccount": "No account assigned",
+  "agentAnswerTransferNote": "{count} internal transfers excluded from income and expenses.",
+  "@agentAnswerTransferNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agentAnswerFrozenBill": "Bill at the time of the answer",
+  "agentAnswerCurrentBill": "View current bill",
+  "agentAnswerBillChanged": "The bill has changed since this answer.",
+  "agentAnswerBillGone": "The original bill is no longer in this ledger. Its recorded values are shown here.",
+  "agentAnswerCurrentAmount": "Current amount",
+  "agentAnswerCurrentAccount": "Current account",
+  "agentAnswerLegacyEvidence": "This older answer saved its filters only. You can use them to look up the current bills.",
+  "agentAnswerLookupCurrent": "Look up current bills",
+  "agentAnswerCurrentResults": "Current bills matching the original filters",
+  "agentAnswerSnapshotUnavailable": "The saved evidence could not be read.",
+  "aiChatStartTitle": "What would you like to explore?",
+  "aiChatStartExpense": "Spending this period",
+  "aiChatStartExpenseCount": "{count, plural, =1{1 expense} other{{count} expenses}}",
+  "@aiChatStartExpenseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiChatStartTrend": "Spending trend",
+  "aiChatStartReview": "Review this period",
+  "aiChatStartReviewPrompt": "Review the income and spending in this ledger from {start} through {end}.",
+  "@aiChatStartReviewPrompt": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatStartTopics": "You could also ask",
+  "aiChatStartFood": "Which accounts paid for dining?",
+  "aiChatStartFoodPrompt": "Which accounts paid for dining in this ledger from {start} through {end}, and how much did each spend?",
+  "@aiChatStartFoodPrompt": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatStartCompare": "How did spending change from the previous period?",
+  "aiChatStartComparePrompt": "Compare spending in this ledger from {start} through {end} with the corresponding dates in the previous period.",
+  "@aiChatStartComparePrompt": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatStartShopping": "How much went to shopping?",
+  "aiChatStartShoppingPrompt": "How much did this ledger spend on shopping from {start} through {end}?",
+  "@aiChatStartShoppingPrompt": {
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "aiChatStartRecord": "Record a lunch expense",
+  "aiChatStartRecordDraft": "Record a lunch expense of ",
+  "aiChatStartNoBills": "Start with your first transaction",
+  "aiChatStartNoBillsDetail": "This ledger has no transactions yet. Enter an amount and what it was for to record your first expense.",
+  "aiChatStartNoModel": "Select a text model first",
+  "aiChatStartNoModelDetail": "Connect a text service so the assistant can understand your questions and use ledger tools.",
+  "aiChatStartModelSettings": "Open AI service settings",
+  "aiChatStartLoadError": "The ledger overview could not load",
+  "aiChatStartLoading": "Loading your ledger…",
+  "aiChatStartQuickActions": "Quick actions",
+  "aiChatComposerHint": "Ask about your ledger…",
+  "aiChatRetryAnswer": "Retry",
+  "aiChatPreviousPeriod": "What about last month?",
+  "aiChatDiningAccounts": "Dining by account",
+  "agentAnswerSnapshotLimit": "Saved the latest {saved} of {total} matching bills at the time of the answer.",
+  "@agentAnswerSnapshotLimit": {
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "aiChatComposerUnconfigured": "Set up a text model to ask…",
+  "aiChatAssistantName": "AI Assistant",
+  "skinCollectionCount": "{count, plural, one{1-skin collection} other{{count}-skin collection}}",
+  "@skinCollectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skinOwnedCollectionCount": "Owned · {count, plural, one{1 skin} other{{count} skins}}",
+  "@skinOwnedCollectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skinUnlockPack": "Unlock {count, plural, one{1 skin} other{{count} skins}} · {price}",
+  "@skinUnlockPack": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "skinRestoreOwned": "Purchases restored for {names}.",
+  "@skinRestoreOwned": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "skinRestoreMissingPack": "No purchase was found for {name}. Check with the Apple Account used to buy it.",
+  "@skinRestoreMissingPack": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "skinRedeemDetails": "Enter an offer code in the App Store sheet to unlock the collection it covers.",
+  "skinPreviewExpand": "Full-screen preview",
+  "skinPreviewLedger": "Sample ledger",
+  "skinPreviewLight": "Light",
+  "skinPreviewDark": "Dark",
+  "skinPreviewLunch": "Lunch",
+  "skinPreviewMetro": "Subway",
+  "skinPreviewCoffee": "Coffee",
+  "skinPreviewIncome": "Freelance income",
+  "cloudVersionRecommendCloudTitle": "Upgrade BeeCount Cloud",
+  "cloudVersionRequireCloudTitle": "BeeCount Cloud Upgrade Required",
+  "cloudVersionRecommendAppTitle": "Update BeeCount App",
+  "cloudVersionRequireAppTitle": "BeeCount App Update Required",
+  "cloudVersionHomePauseCloudTitle": "Sync Paused · Upgrade Cloud",
+  "cloudVersionHomePauseAppTitle": "Sync Paused · Update App",
+  "cloudVersionRecommendCloudDesc": "Your Cloud server is below the recommended v{target}+ for this App. Some new features or sync improvements may not work as expected.",
+  "@cloudVersionRecommendCloudDesc": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionRequireCloudDesc": "Your Cloud server is below the minimum required v{target}+. Cloud sync is paused to avoid sync errors, while local bookkeeping continues normally.",
+  "@cloudVersionRequireCloudDesc": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionRecommendAppDesc": "Your Cloud server is running a newer version. Update BeeCount App to v{target}+ for the best matched experience.",
+  "@cloudVersionRecommendAppDesc": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionRequireAppDesc": "Cloud v{server} requires BeeCount App v{target}+. Cloud sync is paused while local bookkeeping continues normally.",
+  "@cloudVersionRequireAppDesc": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionHomeRecommendCloudDesc": "Connected to Cloud v{server}. Upgrade to v{target}+ to match this App version.",
+  "@cloudVersionHomeRecommendCloudDesc": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionHomePauseCloudDesc": "Cloud v{server} is below minimum v{target}. Local bookkeeping still works and will sync after upgrading.",
+  "@cloudVersionHomePauseCloudDesc": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionHomeRecommendAppDesc": "Cloud is now v{server}. Update BeeCount App to v{target}+ to stay matched.",
+  "@cloudVersionHomeRecommendAppDesc": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionHomePauseAppDesc": "Cloud v{server} requires App v{target}+. Local bookkeeping still works and will resume after updating.",
+  "@cloudVersionHomePauseAppDesc": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionChipMinCloud": "Min Cloud v{version}+",
+  "@cloudVersionChipMinCloud": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionChipRecCloud": "Rec Cloud v{version}+",
+  "@cloudVersionChipRecCloud": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionChipMinApp": "Min App v{version}+",
+  "@cloudVersionChipMinApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionChipRecApp": "Rec App v{version}+",
+  "@cloudVersionChipRecApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionRecheckAction": "Re-check",
+  "cloudVersionUpgradeGuideAction": "Upgrade guide",
+  "cloudVersionGoUpdateAction": "Update app",
+  "cloudVersionViewAction": "Details",
+  "cloudVersionDismissAction": "Got it",
+  "cloudVersionUseOfflineAction": "Use offline",
+  "cloudVersionBadgeRecommend": "Upgrade advised",
+  "cloudVersionBadgeOutdated": "Outdated",
+  "cloudVersionBadgeUpdateApp": "Update app",
+  "cloudVersionSyncPausedCloud": "Sync paused · Upgrade Cloud",
+  "cloudVersionSyncPausedApp": "Sync paused · Update App",
+  "cloudVersionMatchedShort": "Matched",
+  "cloudVersionRecheckMatched": "Connected to Cloud v{version}, versions matched",
+  "@cloudVersionRecheckMatched": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudVersionRecheckStillMismatch": "Versions still mismatch. Please upgrade and try again.",
+  "cloudVersionRecheckFailed": "Unable to reach server. Check your network and try again.",
+  "cloudTestSuccessVersionMatched": "Connected · BeeCount Cloud v{version} (matched with current App)",
+  "@cloudTestSuccessVersionMatched": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudTestVersionRecommendCloud": "Connected to BeeCount Cloud v{version}, below recommended v{target}. Upgrading the server is advised, though you can still save and use it.",
+  "@cloudTestVersionRecommendCloud": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudTestVersionRequireCloud": "Reached BeeCount Cloud v{version}, below minimum required v{target}. Please upgrade the server before syncing.",
+  "@cloudTestVersionRequireCloud": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudTestVersionRecommendApp": "Connected to BeeCount Cloud v{version}. This server recommends BeeCount App v{target}+.",
+  "@cloudTestVersionRecommendApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudTestVersionRequireApp": "Reached BeeCount Cloud v{version}, which requires BeeCount App v{target}+. Please update the app before syncing.",
+  "@cloudTestVersionRequireApp": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "accountsEmptyTitle": "Track your assets & liabilities",
+  "accountsEmptyDescription": "Add your everyday accounts to see net worth, balance trends, and multi-currency breakdown.",
+  "accountsEmptyAction": "Add your first account"
 }

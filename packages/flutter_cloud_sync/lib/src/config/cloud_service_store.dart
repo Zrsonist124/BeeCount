@@ -1,4 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../providers/beecount_cloud_provider.dart';
 import 'cloud_service_config.dart';
 
 /// 云服务配置持久化存储
@@ -7,9 +9,64 @@ class CloudServiceStore {
   static const _kActiveType =
       'cloud_active_type'; // local | beecount_cloud | supabase | webdav | icloud | s3
   static const _kBeeCountCloudCfg = 'cloud_beecount_cloud_cfg';
+  static const _kQueueWhileLocal = 'cloud_queue_beecount_changes_while_local';
   static const _kSupabaseCfg = 'cloud_supabase_cfg';
   static const _kWebdavCfg = 'cloud_webdav_cfg';
   static const _kS3Cfg = 'cloud_s3_cfg';
+
+  Future<bool> usesBeeCountCloud() async =>
+      (await SharedPreferences.getInstance()).getString(_kActiveType) == 'beecount_cloud';
+
+  static final _recurringProbes =
+      <String, ({DateTime expires, Future<bool> result})>{};
+
+  /// A confirmed legacy server keeps local execution. Once a server advertises
+  /// recurring rules, an outage or downgrade never gives execution back locally.
+  Future<bool> usesCloudRecurringRules() async {
+    if (!await usesBeeCountCloud()) return false;
+    final config = await loadBeeCountCloud();
+    final baseUrl = config?.beecountCloudBaseUrl?.trim()
+        .replaceAll(RegExp(r'/+$'), '');
+    if (baseUrl == null || baseUrl.isEmpty) return true;
+    final prefix = (config?.beecountCloudApiPrefix ?? '/api/v1')
+        .split('/')
+        .map((part) => part.trim())
+        .where((part) => part.isNotEmpty)
+        .join('/');
+    final key = 'cloud_recurring_supported.$baseUrl/$prefix';
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(key) == true) return true;
+    final now = DateTime.now();
+    final previous = _recurringProbes[key];
+    if (previous != null && previous.expires.isAfter(now)) {
+      return previous.result;
+    }
+    final result = _probeRecurringSupport(baseUrl, '/$prefix', prefs, key);
+    _recurringProbes[key] =
+        (expires: now.add(const Duration(seconds: 30)), result: result);
+    return result;
+  }
+
+  Future<bool> _probeRecurringSupport(
+    String baseUrl,
+    String prefix,
+    SharedPreferences prefs,
+    String key,
+  ) async {
+    try {
+      final server = await BeeCountCloudProvider.fetchPublicServerVersion(
+        baseUrl,
+        prefix,
+      ).timeout(const Duration(seconds: 3));
+      if (server.capabilities.contains('recurring_rules_v1')) {
+        await prefs.setBool(key, true);
+        return true;
+      }
+      return server.version.isEmpty;
+    } catch (_) {
+      return true;
+    }
+  }
 
   /// 加载当前激活的云服务配置
   Future<CloudServiceConfig> loadActive() async {
@@ -18,7 +75,9 @@ class CloudServiceStore {
 
     switch (activeType) {
       case 'local':
-        return CloudServiceConfig.localStorage();
+        return CloudServiceConfig.localStorage(
+          queueBeeCountChanges: sp.getBool(_kQueueWhileLocal) ?? false,
+        );
 
       case 'beecount_cloud':
         final raw = sp.getString(_kBeeCountCloudCfg);
@@ -127,13 +186,21 @@ class CloudServiceStore {
     }
   }
 
+  Future<void> _activateLocal(SharedPreferences sp) async {
+    final previous = sp.getString(_kActiveType);
+    if (previous != 'local') {
+      await sp.setBool(_kQueueWhileLocal, previous == 'beecount_cloud');
+    }
+    await sp.setString(_kActiveType, 'local');
+  }
+
   /// 保存并激活配置
   Future<void> saveAndActivate(CloudServiceConfig cfg) async {
     final sp = await SharedPreferences.getInstance();
 
     switch (cfg.type) {
       case CloudBackendType.local:
-        await sp.setString(_kActiveType, 'local');
+        await _activateLocal(sp);
         // Provider 会在下次使用时自动初始化
         break;
 
@@ -204,7 +271,7 @@ class CloudServiceStore {
 
     switch (type) {
       case CloudBackendType.local:
-        await sp.setString(_kActiveType, 'local');
+        await _activateLocal(sp);
         return true;
 
       case CloudBackendType.beecountCloud:

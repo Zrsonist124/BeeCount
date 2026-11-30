@@ -56,26 +56,29 @@ Future<void> persistRecordingDraft(
       ? await _resolveSyncIdByAccountId(ref, res.accountId!, ledgerId)
       : null;
   if (editingId != null) {
-    // 编辑模式：使用repository更新交易
-    await repo.updateTransaction(
-      id: editingId,
-      type: kind,
-      amount: res.amount,
-      categoryId: categoryIdForWrite,
-      note: res.note,
-      happenedAt: res.date,
-      accountId: accountIdForUpdate,
-      categorySyncIdOverride: categoryOverride,
-      accountSyncIdOverride: accountOverride,
-      excludeFromStats: res.excludeFromStats,
-      excludeFromBudget: res.excludeFromBudget,
-      currencyCode: res.currencyCode,
-      nativeAmount: res.nativeAmount,
-    );
     transactionId = editingId;
-    // 共享账本:本地 lastEditedByUserId 立即回填,UI 头像组直接展示
-    // 当前 user 为编辑人(否则要等 server 下次 pull 才回来)
-    await TxAuthorService.markEdited(ref, transactionId);
+    await _editExisting(ref, ledgerId, editingId, () async {
+      await repo.updateTransaction(
+        id: editingId,
+        type: kind,
+        amount: res.amount,
+        categoryId: categoryIdForWrite,
+        note: res.note,
+        happenedAt: res.date,
+        accountId: accountIdForUpdate,
+        categorySyncIdOverride: categoryOverride,
+        accountSyncIdOverride: accountOverride,
+        excludeFromStats: res.excludeFromStats,
+        excludeFromBudget: res.excludeFromBudget,
+        currencyCode: res.currencyCode,
+        nativeAmount: res.nativeAmount,
+      );
+      // 共享账本:本地 lastEditedByUserId 立即回填,UI 头像组直接展示
+      // 当前 user 为编辑人(否则要等 server 下次 pull 才回来)
+      await TxAuthorService.markEdited(ref, transactionId);
+      await _persistRecordingMetadata(ref,
+          transactionId: editingId, result: res, editing: true);
+    });
   } else {
     transactionId = await repo.addTransaction(
       ledgerId: ledgerId,
@@ -95,9 +98,9 @@ Future<void> persistRecordingDraft(
     onCreated(transactionId);
     // 共享账本:新建本地 tx 也回填创建人 + 编辑人(同一个 user)
     await TxAuthorService.markCreated(ref, transactionId);
+    await _persistRecordingMetadata(ref,
+        transactionId: transactionId, result: res, editing: false);
   }
-  await _persistRecordingMetadata(ref,
-      transactionId: transactionId, result: res, editing: editingId != null);
   // 统一处理：自动/手动同步与状态刷新（后台静默）
   PostProcessor.sync(ref, ledgerId: ledgerId);
   // 刷新：账本笔数与全局统计
@@ -161,35 +164,57 @@ Future<void> persistTransferDraft(
     );
     onCreated(transactionId);
     await TxAuthorService.markCreated(ref, transactionId);
+    await _persistRecordingMetadata(ref,
+        transactionId: transactionId, result: result, editing: false);
   } else {
     transactionId = editingId;
-    await repo.updateTransaction(
-      id: transactionId,
-      type: 'transfer',
-      amount: result.amount,
-      categoryId: category.id,
-      accountId: d.Value<int?>(fromId),
-      accountSyncIdOverride: fromOverride,
-      happenedAt: result.date,
-      note: result.note,
-      excludeFromStats: result.excludeFromStats,
-      excludeFromBudget: result.excludeFromBudget,
-      currencyCode: result.currencyCode,
-      nativeAmount: result.nativeAmount,
-    );
-    await repo.updateTransactionFields(
-      id: transactionId,
-      toAccountId: d.Value<int?>(toId),
-      toAccountSyncIdOverride: toOverride,
-      writeToAccountSyncIdOverride: true,
-    );
-    await TxAuthorService.markEdited(ref, transactionId);
+    await _editExisting(ref, ledgerId, transactionId, () async {
+      await repo.updateTransaction(
+        id: transactionId,
+        type: 'transfer',
+        amount: result.amount,
+        categoryId: category.id,
+        accountId: d.Value<int?>(fromId),
+        accountSyncIdOverride: fromOverride,
+        happenedAt: result.date,
+        note: result.note,
+        excludeFromStats: result.excludeFromStats,
+        excludeFromBudget: result.excludeFromBudget,
+        currencyCode: result.currencyCode,
+        nativeAmount: result.nativeAmount,
+      );
+      await repo.updateTransactionFields(
+        id: transactionId,
+        toAccountId: d.Value<int?>(toId),
+        toAccountSyncIdOverride: toOverride,
+        writeToAccountSyncIdOverride: true,
+      );
+      await TxAuthorService.markEdited(ref, transactionId);
+      await _persistRecordingMetadata(ref,
+          transactionId: transactionId, result: result, editing: true);
+    });
   }
-  await _persistRecordingMetadata(ref,
-      transactionId: transactionId, result: result, editing: editingId != null);
   await PostProcessor.sync(ref, ledgerId: ledgerId);
   ref.invalidate(countsForLedgerProvider(ledgerId));
   ref.read(statsRefreshProvider.notifier).state++;
+}
+
+/// A synced move can land while the editor is open. Keep the identity check,
+/// financial update and its tags/attachments within the same SQLite transaction.
+Future<void> _editExisting(
+    WidgetRef ref, int ledgerId, int id, Future<void> Function() update) {
+  final repo = ref.read(repositoryProvider);
+  Future<void> checkedUpdate() async {
+    final live = await repo.getTransactionById(id);
+    if (live == null || live.ledgerId != ledgerId) {
+      throw StateError('The entry is no longer in this ledger');
+    }
+    await update();
+  }
+
+  return repo is LocalRepository
+      ? repo.db.transaction(checkedUpdate)
+      : checkedUpdate();
 }
 
 Future<void> _persistRecordingMetadata(
@@ -200,66 +225,14 @@ Future<void> _persistRecordingMetadata(
 }) async {
   final repo = ref.read(repositoryProvider);
   final res = result;
-  // 更新标签关联
-  // §7 共享账本:tag.id < 0 是 synthetic(Owner tag from SharedLedger*),
-  // 主表 Tags 没该行,不能直接写 transaction_tags.tag_id。分两类:
-  // - 正数 id → 写 transaction_tags 主表(老路径)
-  // - 负数 id → 走 SharedLedgerTags 反查 syncId → 写 transaction_tag_overrides
-  final normalTagIds = res.tagIds.where((id) => id >= 0).toList();
-  final syntheticTagIds = res.tagIds.where((id) => id < 0).toList();
-
-  if (normalTagIds.isNotEmpty) {
+  if (editing || res.tagIds.isNotEmpty) {
     await repo.updateTransactionTags(
       transactionId: transactionId,
-      tagIds: normalTagIds,
+      tagIds: repo is LocalRepository
+          ? res.tagIds
+          : res.tagIds.where((id) => id >= 0).toList(),
     );
     ref.read(tagListRefreshProvider.notifier).state++;
-  } else if (editing) {
-    // 编辑模式没主表 tag → 清掉旧主表关联
-    await repo.removeAllTagsFromTransaction(transactionId);
-    ref.read(tagListRefreshProvider.notifier).state++;
-  }
-
-  // §7 写 override:先反查 tx.syncId + 把 synthetic tag_id 翻译成
-  // Owner tag syncId,再 upsert 进 TransactionTagOverrides
-  if (repo is LocalRepository) {
-    final txRow = await (repo.db.select(repo.db.transactions)
-          ..where((t) => t.id.equals(transactionId)))
-        .getSingleOrNull();
-    final txSyncId = txRow?.syncId;
-    if (txSyncId != null) {
-      await (repo.db.delete(repo.db.transactionTagOverrides)
-            ..where((t) => t.transactionSyncId.equals(txSyncId)))
-          .go();
-      if (syntheticTagIds.isNotEmpty) {
-        final allShared = await repo.db.select(repo.db.sharedLedgerTags).get();
-        final now = DateTime.now().toUtc();
-        for (final sid in syntheticTagIds) {
-          for (final s in allShared) {
-            if (syntheticIdForSyncId(s.syncId) == sid) {
-              await repo.db.into(repo.db.transactionTagOverrides).insert(
-                    TransactionTagOverridesCompanion.insert(
-                      transactionSyncId: txSyncId,
-                      tagSyncId: s.syncId,
-                      createdAt: now,
-                    ),
-                  );
-              break;
-            }
-          }
-        }
-        ref.read(tagListRefreshProvider.notifier).state++;
-      }
-      // 这里**不再**重复 recordLedgerChange(transaction:update)。
-      // 之前为了"override 变化也走 push"专门补一条 update,但
-      // - addTransaction / updateTransaction 已经登记过一次 change
-      // - _serializeEntityForPush('transaction') 在 push 时**统一**读 DB
-      //   最新状态(包括 transaction_tag_overrides 表),payload 自然含
-      //   最新 overrides
-      // 结论:那条补登记的 update 跟前面的 create/update 推同样 payload,
-      // 服务端 sync_changes 表凭空多一条 row(已观察到共享账本 Editor
-      // 创建 tx 时 1 秒内 2 条 identical upsert)。直接砍。
-    }
   }
   // Save files after tag writes, so a failed tag retry cannot duplicate them.
   if (res.pendingAttachments.isNotEmpty) {

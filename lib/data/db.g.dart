@@ -2925,6 +2925,30 @@ class $RecurringTransactionsTable extends RecurringTransactions
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $RecurringTransactionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _cloudHandoffKeyMeta =
+      const VerificationMeta('cloudHandoffKey');
+  @override
+  late final GeneratedColumn<String> cloudHandoffKey = GeneratedColumn<String>(
+      'cloud_handoff_key', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _cloudHandoffScopeMeta =
+      const VerificationMeta('cloudHandoffScope');
+  @override
+  late final GeneratedColumn<String> cloudHandoffScope =
+      GeneratedColumn<String>('cloud_handoff_scope', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _cloudHandoffIssueMeta =
+      const VerificationMeta('cloudHandoffIssue');
+  @override
+  late final GeneratedColumn<String> cloudHandoffIssue =
+      GeneratedColumn<String>('cloud_handoff_issue', aliasedName, true,
+          type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _cloudRuleIdMeta =
+      const VerificationMeta('cloudRuleId');
+  @override
+  late final GeneratedColumn<String> cloudRuleId = GeneratedColumn<String>(
+      'cloud_rule_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
@@ -3057,6 +3081,10 @@ class $RecurringTransactionsTable extends RecurringTransactions
       defaultValue: currentDateAndTime);
   @override
   List<GeneratedColumn> get $columns => [
+        cloudHandoffKey,
+        cloudHandoffScope,
+        cloudHandoffIssue,
+        cloudRuleId,
         id,
         ledgerId,
         type,
@@ -3089,6 +3117,30 @@ class $RecurringTransactionsTable extends RecurringTransactions
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('cloud_handoff_key')) {
+      context.handle(
+          _cloudHandoffKeyMeta,
+          cloudHandoffKey.isAcceptableOrUnknown(
+              data['cloud_handoff_key']!, _cloudHandoffKeyMeta));
+    }
+    if (data.containsKey('cloud_handoff_scope')) {
+      context.handle(
+          _cloudHandoffScopeMeta,
+          cloudHandoffScope.isAcceptableOrUnknown(
+              data['cloud_handoff_scope']!, _cloudHandoffScopeMeta));
+    }
+    if (data.containsKey('cloud_handoff_issue')) {
+      context.handle(
+          _cloudHandoffIssueMeta,
+          cloudHandoffIssue.isAcceptableOrUnknown(
+              data['cloud_handoff_issue']!, _cloudHandoffIssueMeta));
+    }
+    if (data.containsKey('cloud_rule_id')) {
+      context.handle(
+          _cloudRuleIdMeta,
+          cloudRuleId.isAcceptableOrUnknown(
+              data['cloud_rule_id']!, _cloudRuleIdMeta));
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
@@ -3201,6 +3253,14 @@ class $RecurringTransactionsTable extends RecurringTransactions
   RecurringTransaction map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return RecurringTransaction(
+      cloudHandoffKey: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}cloud_handoff_key']),
+      cloudHandoffScope: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}cloud_handoff_scope']),
+      cloudHandoffIssue: attachedDatabase.typeMapping.read(
+          DriftSqlType.string, data['${effectivePrefix}cloud_handoff_issue']),
+      cloudRuleId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}cloud_rule_id']),
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       ledgerId: attachedDatabase.typeMapping
@@ -3252,6 +3312,11 @@ class $RecurringTransactionsTable extends RecurringTransactions
 
 class RecurringTransaction extends DataClass
     implements Insertable<RecurringTransaction> {
+  /// A persisted handoff freezes this local template before the first network request.
+  final String? cloudHandoffKey;
+  final String? cloudHandoffScope;
+  final String? cloudHandoffIssue;
+  final String? cloudRuleId;
   final int id;
   final int ledgerId;
   final String type;
@@ -3277,7 +3342,11 @@ class RecurringTransaction extends DataClass
   final DateTime createdAt;
   final DateTime updatedAt;
   const RecurringTransaction(
-      {required this.id,
+      {this.cloudHandoffKey,
+      this.cloudHandoffScope,
+      this.cloudHandoffIssue,
+      this.cloudRuleId,
+      required this.id,
       required this.ledgerId,
       required this.type,
       required this.amount,
@@ -3300,6 +3369,18 @@ class RecurringTransaction extends DataClass
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (!nullToAbsent || cloudHandoffKey != null) {
+      map['cloud_handoff_key'] = Variable<String>(cloudHandoffKey);
+    }
+    if (!nullToAbsent || cloudHandoffScope != null) {
+      map['cloud_handoff_scope'] = Variable<String>(cloudHandoffScope);
+    }
+    if (!nullToAbsent || cloudHandoffIssue != null) {
+      map['cloud_handoff_issue'] = Variable<String>(cloudHandoffIssue);
+    }
+    if (!nullToAbsent || cloudRuleId != null) {
+      map['cloud_rule_id'] = Variable<String>(cloudRuleId);
+    }
     map['id'] = Variable<int>(id);
     map['ledger_id'] = Variable<int>(ledgerId);
     map['type'] = Variable<String>(type);
@@ -3345,6 +3426,18 @@ class RecurringTransaction extends DataClass
 
   RecurringTransactionsCompanion toCompanion(bool nullToAbsent) {
     return RecurringTransactionsCompanion(
+      cloudHandoffKey: cloudHandoffKey == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudHandoffKey),
+      cloudHandoffScope: cloudHandoffScope == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudHandoffScope),
+      cloudHandoffIssue: cloudHandoffIssue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudHandoffIssue),
+      cloudRuleId: cloudRuleId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cloudRuleId),
       id: Value(id),
       ledgerId: Value(ledgerId),
       type: Value(type),
@@ -3390,6 +3483,12 @@ class RecurringTransaction extends DataClass
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return RecurringTransaction(
+      cloudHandoffKey: serializer.fromJson<String?>(json['cloudHandoffKey']),
+      cloudHandoffScope:
+          serializer.fromJson<String?>(json['cloudHandoffScope']),
+      cloudHandoffIssue:
+          serializer.fromJson<String?>(json['cloudHandoffIssue']),
+      cloudRuleId: serializer.fromJson<String?>(json['cloudRuleId']),
       id: serializer.fromJson<int>(json['id']),
       ledgerId: serializer.fromJson<int>(json['ledgerId']),
       type: serializer.fromJson<String>(json['type']),
@@ -3417,6 +3516,10 @@ class RecurringTransaction extends DataClass
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'cloudHandoffKey': serializer.toJson<String?>(cloudHandoffKey),
+      'cloudHandoffScope': serializer.toJson<String?>(cloudHandoffScope),
+      'cloudHandoffIssue': serializer.toJson<String?>(cloudHandoffIssue),
+      'cloudRuleId': serializer.toJson<String?>(cloudRuleId),
       'id': serializer.toJson<int>(id),
       'ledgerId': serializer.toJson<int>(ledgerId),
       'type': serializer.toJson<String>(type),
@@ -3441,7 +3544,11 @@ class RecurringTransaction extends DataClass
   }
 
   RecurringTransaction copyWith(
-          {int? id,
+          {Value<String?> cloudHandoffKey = const Value.absent(),
+          Value<String?> cloudHandoffScope = const Value.absent(),
+          Value<String?> cloudHandoffIssue = const Value.absent(),
+          Value<String?> cloudRuleId = const Value.absent(),
+          int? id,
           int? ledgerId,
           String? type,
           double? amount,
@@ -3462,6 +3569,16 @@ class RecurringTransaction extends DataClass
           DateTime? createdAt,
           DateTime? updatedAt}) =>
       RecurringTransaction(
+        cloudHandoffKey: cloudHandoffKey.present
+            ? cloudHandoffKey.value
+            : this.cloudHandoffKey,
+        cloudHandoffScope: cloudHandoffScope.present
+            ? cloudHandoffScope.value
+            : this.cloudHandoffScope,
+        cloudHandoffIssue: cloudHandoffIssue.present
+            ? cloudHandoffIssue.value
+            : this.cloudHandoffIssue,
+        cloudRuleId: cloudRuleId.present ? cloudRuleId.value : this.cloudRuleId,
         id: id ?? this.id,
         ledgerId: ledgerId ?? this.ledgerId,
         type: type ?? this.type,
@@ -3488,6 +3605,17 @@ class RecurringTransaction extends DataClass
       );
   RecurringTransaction copyWithCompanion(RecurringTransactionsCompanion data) {
     return RecurringTransaction(
+      cloudHandoffKey: data.cloudHandoffKey.present
+          ? data.cloudHandoffKey.value
+          : this.cloudHandoffKey,
+      cloudHandoffScope: data.cloudHandoffScope.present
+          ? data.cloudHandoffScope.value
+          : this.cloudHandoffScope,
+      cloudHandoffIssue: data.cloudHandoffIssue.present
+          ? data.cloudHandoffIssue.value
+          : this.cloudHandoffIssue,
+      cloudRuleId:
+          data.cloudRuleId.present ? data.cloudRuleId.value : this.cloudRuleId,
       id: data.id.present ? data.id.value : this.id,
       ledgerId: data.ledgerId.present ? data.ledgerId.value : this.ledgerId,
       type: data.type.present ? data.type.value : this.type,
@@ -3522,6 +3650,10 @@ class RecurringTransaction extends DataClass
   @override
   String toString() {
     return (StringBuffer('RecurringTransaction(')
+          ..write('cloudHandoffKey: $cloudHandoffKey, ')
+          ..write('cloudHandoffScope: $cloudHandoffScope, ')
+          ..write('cloudHandoffIssue: $cloudHandoffIssue, ')
+          ..write('cloudRuleId: $cloudRuleId, ')
           ..write('id: $id, ')
           ..write('ledgerId: $ledgerId, ')
           ..write('type: $type, ')
@@ -3547,31 +3679,40 @@ class RecurringTransaction extends DataClass
   }
 
   @override
-  int get hashCode => Object.hash(
-      id,
-      ledgerId,
-      type,
-      amount,
-      categoryId,
-      accountId,
-      toAccountId,
-      note,
-      currencyCode,
-      frequency,
-      interval,
-      dayOfMonth,
-      dayOfWeek,
-      monthOfYear,
-      startDate,
-      endDate,
-      lastGeneratedDate,
-      enabled,
-      createdAt,
-      updatedAt);
+  int get hashCode => Object.hashAll([
+        cloudHandoffKey,
+        cloudHandoffScope,
+        cloudHandoffIssue,
+        cloudRuleId,
+        id,
+        ledgerId,
+        type,
+        amount,
+        categoryId,
+        accountId,
+        toAccountId,
+        note,
+        currencyCode,
+        frequency,
+        interval,
+        dayOfMonth,
+        dayOfWeek,
+        monthOfYear,
+        startDate,
+        endDate,
+        lastGeneratedDate,
+        enabled,
+        createdAt,
+        updatedAt
+      ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is RecurringTransaction &&
+          other.cloudHandoffKey == this.cloudHandoffKey &&
+          other.cloudHandoffScope == this.cloudHandoffScope &&
+          other.cloudHandoffIssue == this.cloudHandoffIssue &&
+          other.cloudRuleId == this.cloudRuleId &&
           other.id == this.id &&
           other.ledgerId == this.ledgerId &&
           other.type == this.type &&
@@ -3596,6 +3737,10 @@ class RecurringTransaction extends DataClass
 
 class RecurringTransactionsCompanion
     extends UpdateCompanion<RecurringTransaction> {
+  final Value<String?> cloudHandoffKey;
+  final Value<String?> cloudHandoffScope;
+  final Value<String?> cloudHandoffIssue;
+  final Value<String?> cloudRuleId;
   final Value<int> id;
   final Value<int> ledgerId;
   final Value<String> type;
@@ -3617,6 +3762,10 @@ class RecurringTransactionsCompanion
   final Value<DateTime> createdAt;
   final Value<DateTime> updatedAt;
   const RecurringTransactionsCompanion({
+    this.cloudHandoffKey = const Value.absent(),
+    this.cloudHandoffScope = const Value.absent(),
+    this.cloudHandoffIssue = const Value.absent(),
+    this.cloudRuleId = const Value.absent(),
     this.id = const Value.absent(),
     this.ledgerId = const Value.absent(),
     this.type = const Value.absent(),
@@ -3639,6 +3788,10 @@ class RecurringTransactionsCompanion
     this.updatedAt = const Value.absent(),
   });
   RecurringTransactionsCompanion.insert({
+    this.cloudHandoffKey = const Value.absent(),
+    this.cloudHandoffScope = const Value.absent(),
+    this.cloudHandoffIssue = const Value.absent(),
+    this.cloudRuleId = const Value.absent(),
     this.id = const Value.absent(),
     required int ledgerId,
     required String type,
@@ -3665,6 +3818,10 @@ class RecurringTransactionsCompanion
         frequency = Value(frequency),
         startDate = Value(startDate);
   static Insertable<RecurringTransaction> custom({
+    Expression<String>? cloudHandoffKey,
+    Expression<String>? cloudHandoffScope,
+    Expression<String>? cloudHandoffIssue,
+    Expression<String>? cloudRuleId,
     Expression<int>? id,
     Expression<int>? ledgerId,
     Expression<String>? type,
@@ -3687,6 +3844,10 @@ class RecurringTransactionsCompanion
     Expression<DateTime>? updatedAt,
   }) {
     return RawValuesInsertable({
+      if (cloudHandoffKey != null) 'cloud_handoff_key': cloudHandoffKey,
+      if (cloudHandoffScope != null) 'cloud_handoff_scope': cloudHandoffScope,
+      if (cloudHandoffIssue != null) 'cloud_handoff_issue': cloudHandoffIssue,
+      if (cloudRuleId != null) 'cloud_rule_id': cloudRuleId,
       if (id != null) 'id': id,
       if (ledgerId != null) 'ledger_id': ledgerId,
       if (type != null) 'type': type,
@@ -3711,7 +3872,11 @@ class RecurringTransactionsCompanion
   }
 
   RecurringTransactionsCompanion copyWith(
-      {Value<int>? id,
+      {Value<String?>? cloudHandoffKey,
+      Value<String?>? cloudHandoffScope,
+      Value<String?>? cloudHandoffIssue,
+      Value<String?>? cloudRuleId,
+      Value<int>? id,
       Value<int>? ledgerId,
       Value<String>? type,
       Value<double>? amount,
@@ -3732,6 +3897,10 @@ class RecurringTransactionsCompanion
       Value<DateTime>? createdAt,
       Value<DateTime>? updatedAt}) {
     return RecurringTransactionsCompanion(
+      cloudHandoffKey: cloudHandoffKey ?? this.cloudHandoffKey,
+      cloudHandoffScope: cloudHandoffScope ?? this.cloudHandoffScope,
+      cloudHandoffIssue: cloudHandoffIssue ?? this.cloudHandoffIssue,
+      cloudRuleId: cloudRuleId ?? this.cloudRuleId,
       id: id ?? this.id,
       ledgerId: ledgerId ?? this.ledgerId,
       type: type ?? this.type,
@@ -3758,6 +3927,18 @@ class RecurringTransactionsCompanion
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (cloudHandoffKey.present) {
+      map['cloud_handoff_key'] = Variable<String>(cloudHandoffKey.value);
+    }
+    if (cloudHandoffScope.present) {
+      map['cloud_handoff_scope'] = Variable<String>(cloudHandoffScope.value);
+    }
+    if (cloudHandoffIssue.present) {
+      map['cloud_handoff_issue'] = Variable<String>(cloudHandoffIssue.value);
+    }
+    if (cloudRuleId.present) {
+      map['cloud_rule_id'] = Variable<String>(cloudRuleId.value);
+    }
     if (id.present) {
       map['id'] = Variable<int>(id.value);
     }
@@ -3824,6 +4005,10 @@ class RecurringTransactionsCompanion
   @override
   String toString() {
     return (StringBuffer('RecurringTransactionsCompanion(')
+          ..write('cloudHandoffKey: $cloudHandoffKey, ')
+          ..write('cloudHandoffScope: $cloudHandoffScope, ')
+          ..write('cloudHandoffIssue: $cloudHandoffIssue, ')
+          ..write('cloudRuleId: $cloudRuleId, ')
           ..write('id: $id, ')
           ..write('ledgerId: $ledgerId, ')
           ..write('type: $type, ')
@@ -3955,6 +4140,8 @@ class $ConversationsTable extends Conversations
 
 class Conversation extends DataClass implements Insertable<Conversation> {
   final int id;
+
+  /// Older global conversations are adopted on first access.
   final int? ledgerId;
   final String title;
   final DateTime createdAt;
@@ -7899,6 +8086,42 @@ class $LocalChangesTable extends LocalChanges
   late final GeneratedColumn<String> payloadJson = GeneratedColumn<String>(
       'payload_json', aliasedName, true,
       type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _operationIdMeta =
+      const VerificationMeta('operationId');
+  @override
+  late final GeneratedColumn<String> operationId = GeneratedColumn<String>(
+      'operation_id', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _writeMicrosMeta =
+      const VerificationMeta('writeMicros');
+  @override
+  late final GeneratedColumn<int> writeMicros = GeneratedColumn<int>(
+      'write_micros', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _wireJsonMeta =
+      const VerificationMeta('wireJson');
+  @override
+  late final GeneratedColumn<String> wireJson = GeneratedColumn<String>(
+      'wire_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _deferredJsonMeta =
+      const VerificationMeta('deferredJson');
+  @override
+  late final GeneratedColumn<String> deferredJson = GeneratedColumn<String>(
+      'deferred_json', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
+  static const VerificationMeta _confirmedChangeIdMeta =
+      const VerificationMeta('confirmedChangeId');
+  @override
+  late final GeneratedColumn<int> confirmedChangeId = GeneratedColumn<int>(
+      'confirmed_change_id', aliasedName, true,
+      type: DriftSqlType.int, requiredDuringInsert: false);
+  static const VerificationMeta _receiptScopeMeta =
+      const VerificationMeta('receiptScope');
+  @override
+  late final GeneratedColumn<String> receiptScope = GeneratedColumn<String>(
+      'receipt_scope', aliasedName, true,
+      type: DriftSqlType.string, requiredDuringInsert: false);
   static const VerificationMeta _createdAtMeta =
       const VerificationMeta('createdAt');
   @override
@@ -7922,6 +8145,12 @@ class $LocalChangesTable extends LocalChanges
         ledgerId,
         action,
         payloadJson,
+        operationId,
+        writeMicros,
+        wireJson,
+        deferredJson,
+        confirmedChangeId,
+        receiptScope,
         createdAt,
         pushedAt
       ];
@@ -7978,6 +8207,40 @@ class $LocalChangesTable extends LocalChanges
           payloadJson.isAcceptableOrUnknown(
               data['payload_json']!, _payloadJsonMeta));
     }
+    if (data.containsKey('operation_id')) {
+      context.handle(
+          _operationIdMeta,
+          operationId.isAcceptableOrUnknown(
+              data['operation_id']!, _operationIdMeta));
+    }
+    if (data.containsKey('write_micros')) {
+      context.handle(
+          _writeMicrosMeta,
+          writeMicros.isAcceptableOrUnknown(
+              data['write_micros']!, _writeMicrosMeta));
+    }
+    if (data.containsKey('wire_json')) {
+      context.handle(_wireJsonMeta,
+          wireJson.isAcceptableOrUnknown(data['wire_json']!, _wireJsonMeta));
+    }
+    if (data.containsKey('deferred_json')) {
+      context.handle(
+          _deferredJsonMeta,
+          deferredJson.isAcceptableOrUnknown(
+              data['deferred_json']!, _deferredJsonMeta));
+    }
+    if (data.containsKey('confirmed_change_id')) {
+      context.handle(
+          _confirmedChangeIdMeta,
+          confirmedChangeId.isAcceptableOrUnknown(
+              data['confirmed_change_id']!, _confirmedChangeIdMeta));
+    }
+    if (data.containsKey('receipt_scope')) {
+      context.handle(
+          _receiptScopeMeta,
+          receiptScope.isAcceptableOrUnknown(
+              data['receipt_scope']!, _receiptScopeMeta));
+    }
     if (data.containsKey('created_at')) {
       context.handle(_createdAtMeta,
           createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta));
@@ -8009,6 +8272,18 @@ class $LocalChangesTable extends LocalChanges
           .read(DriftSqlType.string, data['${effectivePrefix}action'])!,
       payloadJson: attachedDatabase.typeMapping
           .read(DriftSqlType.string, data['${effectivePrefix}payload_json']),
+      operationId: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}operation_id']),
+      writeMicros: attachedDatabase.typeMapping
+          .read(DriftSqlType.int, data['${effectivePrefix}write_micros']),
+      wireJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}wire_json']),
+      deferredJson: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}deferred_json']),
+      confirmedChangeId: attachedDatabase.typeMapping.read(
+          DriftSqlType.int, data['${effectivePrefix}confirmed_change_id']),
+      receiptScope: attachedDatabase.typeMapping
+          .read(DriftSqlType.string, data['${effectivePrefix}receipt_scope']),
       createdAt: attachedDatabase.typeMapping
           .read(DriftSqlType.dateTime, data['${effectivePrefix}created_at'])!,
       pushedAt: attachedDatabase.typeMapping
@@ -8030,6 +8305,12 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
   final int ledgerId;
   final String action;
   final String? payloadJson;
+  final String? operationId;
+  final int? writeMicros;
+  final String? wireJson;
+  final String? deferredJson;
+  final int? confirmedChangeId;
+  final String? receiptScope;
   final DateTime createdAt;
   final DateTime? pushedAt;
   const LocalChange(
@@ -8040,6 +8321,12 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
       required this.ledgerId,
       required this.action,
       this.payloadJson,
+      this.operationId,
+      this.writeMicros,
+      this.wireJson,
+      this.deferredJson,
+      this.confirmedChangeId,
+      this.receiptScope,
       required this.createdAt,
       this.pushedAt});
   @override
@@ -8053,6 +8340,24 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
     map['action'] = Variable<String>(action);
     if (!nullToAbsent || payloadJson != null) {
       map['payload_json'] = Variable<String>(payloadJson);
+    }
+    if (!nullToAbsent || operationId != null) {
+      map['operation_id'] = Variable<String>(operationId);
+    }
+    if (!nullToAbsent || writeMicros != null) {
+      map['write_micros'] = Variable<int>(writeMicros);
+    }
+    if (!nullToAbsent || wireJson != null) {
+      map['wire_json'] = Variable<String>(wireJson);
+    }
+    if (!nullToAbsent || deferredJson != null) {
+      map['deferred_json'] = Variable<String>(deferredJson);
+    }
+    if (!nullToAbsent || confirmedChangeId != null) {
+      map['confirmed_change_id'] = Variable<int>(confirmedChangeId);
+    }
+    if (!nullToAbsent || receiptScope != null) {
+      map['receipt_scope'] = Variable<String>(receiptScope);
     }
     map['created_at'] = Variable<DateTime>(createdAt);
     if (!nullToAbsent || pushedAt != null) {
@@ -8072,6 +8377,24 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
       payloadJson: payloadJson == null && nullToAbsent
           ? const Value.absent()
           : Value(payloadJson),
+      operationId: operationId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(operationId),
+      writeMicros: writeMicros == null && nullToAbsent
+          ? const Value.absent()
+          : Value(writeMicros),
+      wireJson: wireJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(wireJson),
+      deferredJson: deferredJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deferredJson),
+      confirmedChangeId: confirmedChangeId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(confirmedChangeId),
+      receiptScope: receiptScope == null && nullToAbsent
+          ? const Value.absent()
+          : Value(receiptScope),
       createdAt: Value(createdAt),
       pushedAt: pushedAt == null && nullToAbsent
           ? const Value.absent()
@@ -8090,6 +8413,12 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
       ledgerId: serializer.fromJson<int>(json['ledgerId']),
       action: serializer.fromJson<String>(json['action']),
       payloadJson: serializer.fromJson<String?>(json['payloadJson']),
+      operationId: serializer.fromJson<String?>(json['operationId']),
+      writeMicros: serializer.fromJson<int?>(json['writeMicros']),
+      wireJson: serializer.fromJson<String?>(json['wireJson']),
+      deferredJson: serializer.fromJson<String?>(json['deferredJson']),
+      confirmedChangeId: serializer.fromJson<int?>(json['confirmedChangeId']),
+      receiptScope: serializer.fromJson<String?>(json['receiptScope']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
       pushedAt: serializer.fromJson<DateTime?>(json['pushedAt']),
     );
@@ -8105,6 +8434,12 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
       'ledgerId': serializer.toJson<int>(ledgerId),
       'action': serializer.toJson<String>(action),
       'payloadJson': serializer.toJson<String?>(payloadJson),
+      'operationId': serializer.toJson<String?>(operationId),
+      'writeMicros': serializer.toJson<int?>(writeMicros),
+      'wireJson': serializer.toJson<String?>(wireJson),
+      'deferredJson': serializer.toJson<String?>(deferredJson),
+      'confirmedChangeId': serializer.toJson<int?>(confirmedChangeId),
+      'receiptScope': serializer.toJson<String?>(receiptScope),
       'createdAt': serializer.toJson<DateTime>(createdAt),
       'pushedAt': serializer.toJson<DateTime?>(pushedAt),
     };
@@ -8118,6 +8453,12 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
           int? ledgerId,
           String? action,
           Value<String?> payloadJson = const Value.absent(),
+          Value<String?> operationId = const Value.absent(),
+          Value<int?> writeMicros = const Value.absent(),
+          Value<String?> wireJson = const Value.absent(),
+          Value<String?> deferredJson = const Value.absent(),
+          Value<int?> confirmedChangeId = const Value.absent(),
+          Value<String?> receiptScope = const Value.absent(),
           DateTime? createdAt,
           Value<DateTime?> pushedAt = const Value.absent()}) =>
       LocalChange(
@@ -8128,6 +8469,16 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
         ledgerId: ledgerId ?? this.ledgerId,
         action: action ?? this.action,
         payloadJson: payloadJson.present ? payloadJson.value : this.payloadJson,
+        operationId: operationId.present ? operationId.value : this.operationId,
+        writeMicros: writeMicros.present ? writeMicros.value : this.writeMicros,
+        wireJson: wireJson.present ? wireJson.value : this.wireJson,
+        deferredJson:
+            deferredJson.present ? deferredJson.value : this.deferredJson,
+        confirmedChangeId: confirmedChangeId.present
+            ? confirmedChangeId.value
+            : this.confirmedChangeId,
+        receiptScope:
+            receiptScope.present ? receiptScope.value : this.receiptScope,
         createdAt: createdAt ?? this.createdAt,
         pushedAt: pushedAt.present ? pushedAt.value : this.pushedAt,
       );
@@ -8144,6 +8495,20 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
       action: data.action.present ? data.action.value : this.action,
       payloadJson:
           data.payloadJson.present ? data.payloadJson.value : this.payloadJson,
+      operationId:
+          data.operationId.present ? data.operationId.value : this.operationId,
+      writeMicros:
+          data.writeMicros.present ? data.writeMicros.value : this.writeMicros,
+      wireJson: data.wireJson.present ? data.wireJson.value : this.wireJson,
+      deferredJson: data.deferredJson.present
+          ? data.deferredJson.value
+          : this.deferredJson,
+      confirmedChangeId: data.confirmedChangeId.present
+          ? data.confirmedChangeId.value
+          : this.confirmedChangeId,
+      receiptScope: data.receiptScope.present
+          ? data.receiptScope.value
+          : this.receiptScope,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
       pushedAt: data.pushedAt.present ? data.pushedAt.value : this.pushedAt,
     );
@@ -8159,6 +8524,12 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
           ..write('ledgerId: $ledgerId, ')
           ..write('action: $action, ')
           ..write('payloadJson: $payloadJson, ')
+          ..write('operationId: $operationId, ')
+          ..write('writeMicros: $writeMicros, ')
+          ..write('wireJson: $wireJson, ')
+          ..write('deferredJson: $deferredJson, ')
+          ..write('confirmedChangeId: $confirmedChangeId, ')
+          ..write('receiptScope: $receiptScope, ')
           ..write('createdAt: $createdAt, ')
           ..write('pushedAt: $pushedAt')
           ..write(')'))
@@ -8166,8 +8537,22 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
   }
 
   @override
-  int get hashCode => Object.hash(id, entityType, entityId, entitySyncId,
-      ledgerId, action, payloadJson, createdAt, pushedAt);
+  int get hashCode => Object.hash(
+      id,
+      entityType,
+      entityId,
+      entitySyncId,
+      ledgerId,
+      action,
+      payloadJson,
+      operationId,
+      writeMicros,
+      wireJson,
+      deferredJson,
+      confirmedChangeId,
+      receiptScope,
+      createdAt,
+      pushedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -8179,6 +8564,12 @@ class LocalChange extends DataClass implements Insertable<LocalChange> {
           other.ledgerId == this.ledgerId &&
           other.action == this.action &&
           other.payloadJson == this.payloadJson &&
+          other.operationId == this.operationId &&
+          other.writeMicros == this.writeMicros &&
+          other.wireJson == this.wireJson &&
+          other.deferredJson == this.deferredJson &&
+          other.confirmedChangeId == this.confirmedChangeId &&
+          other.receiptScope == this.receiptScope &&
           other.createdAt == this.createdAt &&
           other.pushedAt == this.pushedAt);
 }
@@ -8191,6 +8582,12 @@ class LocalChangesCompanion extends UpdateCompanion<LocalChange> {
   final Value<int> ledgerId;
   final Value<String> action;
   final Value<String?> payloadJson;
+  final Value<String?> operationId;
+  final Value<int?> writeMicros;
+  final Value<String?> wireJson;
+  final Value<String?> deferredJson;
+  final Value<int?> confirmedChangeId;
+  final Value<String?> receiptScope;
   final Value<DateTime> createdAt;
   final Value<DateTime?> pushedAt;
   const LocalChangesCompanion({
@@ -8201,6 +8598,12 @@ class LocalChangesCompanion extends UpdateCompanion<LocalChange> {
     this.ledgerId = const Value.absent(),
     this.action = const Value.absent(),
     this.payloadJson = const Value.absent(),
+    this.operationId = const Value.absent(),
+    this.writeMicros = const Value.absent(),
+    this.wireJson = const Value.absent(),
+    this.deferredJson = const Value.absent(),
+    this.confirmedChangeId = const Value.absent(),
+    this.receiptScope = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.pushedAt = const Value.absent(),
   });
@@ -8212,6 +8615,12 @@ class LocalChangesCompanion extends UpdateCompanion<LocalChange> {
     required int ledgerId,
     required String action,
     this.payloadJson = const Value.absent(),
+    this.operationId = const Value.absent(),
+    this.writeMicros = const Value.absent(),
+    this.wireJson = const Value.absent(),
+    this.deferredJson = const Value.absent(),
+    this.confirmedChangeId = const Value.absent(),
+    this.receiptScope = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.pushedAt = const Value.absent(),
   })  : entityType = Value(entityType),
@@ -8227,6 +8636,12 @@ class LocalChangesCompanion extends UpdateCompanion<LocalChange> {
     Expression<int>? ledgerId,
     Expression<String>? action,
     Expression<String>? payloadJson,
+    Expression<String>? operationId,
+    Expression<int>? writeMicros,
+    Expression<String>? wireJson,
+    Expression<String>? deferredJson,
+    Expression<int>? confirmedChangeId,
+    Expression<String>? receiptScope,
     Expression<DateTime>? createdAt,
     Expression<DateTime>? pushedAt,
   }) {
@@ -8238,6 +8653,12 @@ class LocalChangesCompanion extends UpdateCompanion<LocalChange> {
       if (ledgerId != null) 'ledger_id': ledgerId,
       if (action != null) 'action': action,
       if (payloadJson != null) 'payload_json': payloadJson,
+      if (operationId != null) 'operation_id': operationId,
+      if (writeMicros != null) 'write_micros': writeMicros,
+      if (wireJson != null) 'wire_json': wireJson,
+      if (deferredJson != null) 'deferred_json': deferredJson,
+      if (confirmedChangeId != null) 'confirmed_change_id': confirmedChangeId,
+      if (receiptScope != null) 'receipt_scope': receiptScope,
       if (createdAt != null) 'created_at': createdAt,
       if (pushedAt != null) 'pushed_at': pushedAt,
     });
@@ -8251,6 +8672,12 @@ class LocalChangesCompanion extends UpdateCompanion<LocalChange> {
       Value<int>? ledgerId,
       Value<String>? action,
       Value<String?>? payloadJson,
+      Value<String?>? operationId,
+      Value<int?>? writeMicros,
+      Value<String?>? wireJson,
+      Value<String?>? deferredJson,
+      Value<int?>? confirmedChangeId,
+      Value<String?>? receiptScope,
       Value<DateTime>? createdAt,
       Value<DateTime?>? pushedAt}) {
     return LocalChangesCompanion(
@@ -8261,6 +8688,12 @@ class LocalChangesCompanion extends UpdateCompanion<LocalChange> {
       ledgerId: ledgerId ?? this.ledgerId,
       action: action ?? this.action,
       payloadJson: payloadJson ?? this.payloadJson,
+      operationId: operationId ?? this.operationId,
+      writeMicros: writeMicros ?? this.writeMicros,
+      wireJson: wireJson ?? this.wireJson,
+      deferredJson: deferredJson ?? this.deferredJson,
+      confirmedChangeId: confirmedChangeId ?? this.confirmedChangeId,
+      receiptScope: receiptScope ?? this.receiptScope,
       createdAt: createdAt ?? this.createdAt,
       pushedAt: pushedAt ?? this.pushedAt,
     );
@@ -8290,6 +8723,24 @@ class LocalChangesCompanion extends UpdateCompanion<LocalChange> {
     if (payloadJson.present) {
       map['payload_json'] = Variable<String>(payloadJson.value);
     }
+    if (operationId.present) {
+      map['operation_id'] = Variable<String>(operationId.value);
+    }
+    if (writeMicros.present) {
+      map['write_micros'] = Variable<int>(writeMicros.value);
+    }
+    if (wireJson.present) {
+      map['wire_json'] = Variable<String>(wireJson.value);
+    }
+    if (deferredJson.present) {
+      map['deferred_json'] = Variable<String>(deferredJson.value);
+    }
+    if (confirmedChangeId.present) {
+      map['confirmed_change_id'] = Variable<int>(confirmedChangeId.value);
+    }
+    if (receiptScope.present) {
+      map['receipt_scope'] = Variable<String>(receiptScope.value);
+    }
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
@@ -8309,6 +8760,12 @@ class LocalChangesCompanion extends UpdateCompanion<LocalChange> {
           ..write('ledgerId: $ledgerId, ')
           ..write('action: $action, ')
           ..write('payloadJson: $payloadJson, ')
+          ..write('operationId: $operationId, ')
+          ..write('writeMicros: $writeMicros, ')
+          ..write('wireJson: $wireJson, ')
+          ..write('deferredJson: $deferredJson, ')
+          ..write('confirmedChangeId: $confirmedChangeId, ')
+          ..write('receiptScope: $receiptScope, ')
           ..write('createdAt: $createdAt, ')
           ..write('pushedAt: $pushedAt')
           ..write(')'))
@@ -14057,6 +14514,10 @@ typedef $$TransactionsTableProcessedTableManager = ProcessedTableManager<
     PrefetchHooks Function()>;
 typedef $$RecurringTransactionsTableCreateCompanionBuilder
     = RecurringTransactionsCompanion Function({
+  Value<String?> cloudHandoffKey,
+  Value<String?> cloudHandoffScope,
+  Value<String?> cloudHandoffIssue,
+  Value<String?> cloudRuleId,
   Value<int> id,
   required int ledgerId,
   required String type,
@@ -14080,6 +14541,10 @@ typedef $$RecurringTransactionsTableCreateCompanionBuilder
 });
 typedef $$RecurringTransactionsTableUpdateCompanionBuilder
     = RecurringTransactionsCompanion Function({
+  Value<String?> cloudHandoffKey,
+  Value<String?> cloudHandoffScope,
+  Value<String?> cloudHandoffIssue,
+  Value<String?> cloudRuleId,
   Value<int> id,
   Value<int> ledgerId,
   Value<String> type,
@@ -14111,6 +14576,21 @@ class $$RecurringTransactionsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get cloudHandoffKey => $composableBuilder(
+      column: $table.cloudHandoffKey,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get cloudHandoffScope => $composableBuilder(
+      column: $table.cloudHandoffScope,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get cloudHandoffIssue => $composableBuilder(
+      column: $table.cloudHandoffIssue,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get cloudRuleId => $composableBuilder(
+      column: $table.cloudRuleId, builder: (column) => ColumnFilters(column));
+
   ColumnFilters<int> get id => $composableBuilder(
       column: $table.id, builder: (column) => ColumnFilters(column));
 
@@ -14182,6 +14662,21 @@ class $$RecurringTransactionsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get cloudHandoffKey => $composableBuilder(
+      column: $table.cloudHandoffKey,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get cloudHandoffScope => $composableBuilder(
+      column: $table.cloudHandoffScope,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get cloudHandoffIssue => $composableBuilder(
+      column: $table.cloudHandoffIssue,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get cloudRuleId => $composableBuilder(
+      column: $table.cloudRuleId, builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<int> get id => $composableBuilder(
       column: $table.id, builder: (column) => ColumnOrderings(column));
 
@@ -14254,6 +14749,18 @@ class $$RecurringTransactionsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get cloudHandoffKey => $composableBuilder(
+      column: $table.cloudHandoffKey, builder: (column) => column);
+
+  GeneratedColumn<String> get cloudHandoffScope => $composableBuilder(
+      column: $table.cloudHandoffScope, builder: (column) => column);
+
+  GeneratedColumn<String> get cloudHandoffIssue => $composableBuilder(
+      column: $table.cloudHandoffIssue, builder: (column) => column);
+
+  GeneratedColumn<String> get cloudRuleId => $composableBuilder(
+      column: $table.cloudRuleId, builder: (column) => column);
+
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -14346,6 +14853,10 @@ class $$RecurringTransactionsTableTableManager extends RootTableManager<
               $$RecurringTransactionsTableAnnotationComposer(
                   $db: db, $table: table),
           updateCompanionCallback: ({
+            Value<String?> cloudHandoffKey = const Value.absent(),
+            Value<String?> cloudHandoffScope = const Value.absent(),
+            Value<String?> cloudHandoffIssue = const Value.absent(),
+            Value<String?> cloudRuleId = const Value.absent(),
             Value<int> id = const Value.absent(),
             Value<int> ledgerId = const Value.absent(),
             Value<String> type = const Value.absent(),
@@ -14368,6 +14879,10 @@ class $$RecurringTransactionsTableTableManager extends RootTableManager<
             Value<DateTime> updatedAt = const Value.absent(),
           }) =>
               RecurringTransactionsCompanion(
+            cloudHandoffKey: cloudHandoffKey,
+            cloudHandoffScope: cloudHandoffScope,
+            cloudHandoffIssue: cloudHandoffIssue,
+            cloudRuleId: cloudRuleId,
             id: id,
             ledgerId: ledgerId,
             type: type,
@@ -14390,6 +14905,10 @@ class $$RecurringTransactionsTableTableManager extends RootTableManager<
             updatedAt: updatedAt,
           ),
           createCompanionCallback: ({
+            Value<String?> cloudHandoffKey = const Value.absent(),
+            Value<String?> cloudHandoffScope = const Value.absent(),
+            Value<String?> cloudHandoffIssue = const Value.absent(),
+            Value<String?> cloudRuleId = const Value.absent(),
             Value<int> id = const Value.absent(),
             required int ledgerId,
             required String type,
@@ -14412,6 +14931,10 @@ class $$RecurringTransactionsTableTableManager extends RootTableManager<
             Value<DateTime> updatedAt = const Value.absent(),
           }) =>
               RecurringTransactionsCompanion.insert(
+            cloudHandoffKey: cloudHandoffKey,
+            cloudHandoffScope: cloudHandoffScope,
+            cloudHandoffIssue: cloudHandoffIssue,
+            cloudRuleId: cloudRuleId,
             id: id,
             ledgerId: ledgerId,
             type: type,
@@ -16495,6 +17018,12 @@ typedef $$LocalChangesTableCreateCompanionBuilder = LocalChangesCompanion
   required int ledgerId,
   required String action,
   Value<String?> payloadJson,
+  Value<String?> operationId,
+  Value<int?> writeMicros,
+  Value<String?> wireJson,
+  Value<String?> deferredJson,
+  Value<int?> confirmedChangeId,
+  Value<String?> receiptScope,
   Value<DateTime> createdAt,
   Value<DateTime?> pushedAt,
 });
@@ -16507,6 +17036,12 @@ typedef $$LocalChangesTableUpdateCompanionBuilder = LocalChangesCompanion
   Value<int> ledgerId,
   Value<String> action,
   Value<String?> payloadJson,
+  Value<String?> operationId,
+  Value<int?> writeMicros,
+  Value<String?> wireJson,
+  Value<String?> deferredJson,
+  Value<int?> confirmedChangeId,
+  Value<String?> receiptScope,
   Value<DateTime> createdAt,
   Value<DateTime?> pushedAt,
 });
@@ -16540,6 +17075,25 @@ class $$LocalChangesTableFilterComposer
 
   ColumnFilters<String> get payloadJson => $composableBuilder(
       column: $table.payloadJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get operationId => $composableBuilder(
+      column: $table.operationId, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get writeMicros => $composableBuilder(
+      column: $table.writeMicros, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get wireJson => $composableBuilder(
+      column: $table.wireJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get deferredJson => $composableBuilder(
+      column: $table.deferredJson, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get confirmedChangeId => $composableBuilder(
+      column: $table.confirmedChangeId,
+      builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<String> get receiptScope => $composableBuilder(
+      column: $table.receiptScope, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnFilters(column));
@@ -16579,6 +17133,27 @@ class $$LocalChangesTableOrderingComposer
   ColumnOrderings<String> get payloadJson => $composableBuilder(
       column: $table.payloadJson, builder: (column) => ColumnOrderings(column));
 
+  ColumnOrderings<String> get operationId => $composableBuilder(
+      column: $table.operationId, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get writeMicros => $composableBuilder(
+      column: $table.writeMicros, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get wireJson => $composableBuilder(
+      column: $table.wireJson, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get deferredJson => $composableBuilder(
+      column: $table.deferredJson,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<int> get confirmedChangeId => $composableBuilder(
+      column: $table.confirmedChangeId,
+      builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<String> get receiptScope => $composableBuilder(
+      column: $table.receiptScope,
+      builder: (column) => ColumnOrderings(column));
+
   ColumnOrderings<DateTime> get createdAt => $composableBuilder(
       column: $table.createdAt, builder: (column) => ColumnOrderings(column));
 
@@ -16615,6 +17190,24 @@ class $$LocalChangesTableAnnotationComposer
 
   GeneratedColumn<String> get payloadJson => $composableBuilder(
       column: $table.payloadJson, builder: (column) => column);
+
+  GeneratedColumn<String> get operationId => $composableBuilder(
+      column: $table.operationId, builder: (column) => column);
+
+  GeneratedColumn<int> get writeMicros => $composableBuilder(
+      column: $table.writeMicros, builder: (column) => column);
+
+  GeneratedColumn<String> get wireJson =>
+      $composableBuilder(column: $table.wireJson, builder: (column) => column);
+
+  GeneratedColumn<String> get deferredJson => $composableBuilder(
+      column: $table.deferredJson, builder: (column) => column);
+
+  GeneratedColumn<int> get confirmedChangeId => $composableBuilder(
+      column: $table.confirmedChangeId, builder: (column) => column);
+
+  GeneratedColumn<String> get receiptScope => $composableBuilder(
+      column: $table.receiptScope, builder: (column) => column);
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
@@ -16656,6 +17249,12 @@ class $$LocalChangesTableTableManager extends RootTableManager<
             Value<int> ledgerId = const Value.absent(),
             Value<String> action = const Value.absent(),
             Value<String?> payloadJson = const Value.absent(),
+            Value<String?> operationId = const Value.absent(),
+            Value<int?> writeMicros = const Value.absent(),
+            Value<String?> wireJson = const Value.absent(),
+            Value<String?> deferredJson = const Value.absent(),
+            Value<int?> confirmedChangeId = const Value.absent(),
+            Value<String?> receiptScope = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<DateTime?> pushedAt = const Value.absent(),
           }) =>
@@ -16667,6 +17266,12 @@ class $$LocalChangesTableTableManager extends RootTableManager<
             ledgerId: ledgerId,
             action: action,
             payloadJson: payloadJson,
+            operationId: operationId,
+            writeMicros: writeMicros,
+            wireJson: wireJson,
+            deferredJson: deferredJson,
+            confirmedChangeId: confirmedChangeId,
+            receiptScope: receiptScope,
             createdAt: createdAt,
             pushedAt: pushedAt,
           ),
@@ -16678,6 +17283,12 @@ class $$LocalChangesTableTableManager extends RootTableManager<
             required int ledgerId,
             required String action,
             Value<String?> payloadJson = const Value.absent(),
+            Value<String?> operationId = const Value.absent(),
+            Value<int?> writeMicros = const Value.absent(),
+            Value<String?> wireJson = const Value.absent(),
+            Value<String?> deferredJson = const Value.absent(),
+            Value<int?> confirmedChangeId = const Value.absent(),
+            Value<String?> receiptScope = const Value.absent(),
             Value<DateTime> createdAt = const Value.absent(),
             Value<DateTime?> pushedAt = const Value.absent(),
           }) =>
@@ -16689,6 +17300,12 @@ class $$LocalChangesTableTableManager extends RootTableManager<
             ledgerId: ledgerId,
             action: action,
             payloadJson: payloadJson,
+            operationId: operationId,
+            writeMicros: writeMicros,
+            wireJson: wireJson,
+            deferredJson: deferredJson,
+            confirmedChangeId: confirmedChangeId,
+            receiptScope: receiptScope,
             createdAt: createdAt,
             pushedAt: pushedAt,
           ),
