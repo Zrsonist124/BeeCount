@@ -113,6 +113,13 @@ jobs:
             git commit --no-edit
             echo "冲突已自动解决并提交"
           fi
+          # --no-commit 的合并在“无冲突”时不会自动提交：HEAD 仍是 BASE，
+          # 下面的 workflow 还原判断会因为 diff 为空而被跳过，
+          # 结果上游的 workflow 改动会被 Record release tag 的提交一起带上 → push 被拒。
+          if git rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1; then
+            git commit --no-edit
+            echo "无冲突合并已提交"
+          fi
           # GITHUB_TOKEN 无权推送包含 workflow 文件变更的提交：
           #   refusing to allow a GitHub App to create or update workflow ... without workflows permission
           # 我们的构建只用 sync-upstream-build.yml，与上游 CI 无关，所以把 .github/workflows
