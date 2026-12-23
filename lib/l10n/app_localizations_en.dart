@@ -9,6 +9,57 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get galleryBatchTitle => 'Multi-image billing';
+
+  @override
+  String gallerySelected(int total) {
+    return 'Selected $total images';
+  }
+
+  @override
+  String get galleryComplete => 'Bills saved';
+
+  @override
+  String get galleryResult => 'Batch results';
+
+  @override
+  String galleryRetryOne(int index) {
+    return 'Retry image $index';
+  }
+
+  @override
+  String get galleryRetrying => 'Retrying recognition';
+
+  @override
+  String galleryRetryDetail(int index) {
+    return 'Image $index · Saved bills will not be duplicated';
+  }
+
+  @override
+  String galleryProgress(int done, int total) {
+    return 'Processed $done of $total images';
+  }
+
+  @override
+  String gallerySummary(int success, int total, int bills) {
+    return 'Recorded bills from $success of $total images. Saved $bills bills.';
+  }
+
+  @override
+  String galleryImageIssue(int index, String issue) {
+    return 'Image $index: $issue';
+  }
+
+  @override
+  String get galleryRecognitionFailed => 'Recognition failed.';
+
+  @override
+  String get galleryAttachmentFailed => 'Bill saved, but the attachment could not be saved.';
+
+  @override
+  String get galleryRetry => 'Retry failed recognition';
+
+  @override
   String agentQueryFlowCount(int count, String flow) {
     return '$flow · $count transactions';
   }
@@ -3136,7 +3187,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportTitle => 'Export';
 
   @override
-  String get exportDescription => 'Supported export types:\n• Transactions (Income/Expense/Transfer)\n• Categories\n• Accounts\n\nClick the button below to select save location and export current ledger to CSV file.';
+  String get exportDescription => 'Export transactions from the selected ledger to CSV.';
+
+  @override
+  String get exportDateRange => 'Time range';
+
+  @override
+  String get exportAllDates => 'All time';
+
+  @override
+  String get exportThisMonth => 'This month';
+
+  @override
+  String get exportLastMonth => 'Last month';
+
+  @override
+  String get exportCustomDates => 'Custom';
+
+  @override
+  String get exportCustomDateRangeTitle => 'Custom time range';
+
+  @override
+  String get exportCountingTransactions => 'Counting transactions…';
+
+  @override
+  String get exportRetryCount => 'Retry';
+
+  @override
+  String get exportCountFailed => 'Couldn’t count the transactions.';
+
+  @override
+  String get exportEmptyRange => 'There are no transactions in this period. The CSV will contain the header row.';
+
+  @override
+  String exportCountedButton(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Export $countString transactions',
+      one: 'Export 1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportCountedShareButton(int count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Export & share $countString transactions',
+      one: 'Export & share 1 transaction',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get exportButtonIOS => 'Export and Share';
@@ -5823,11 +5932,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agentRecordIncomplete => 'The transaction details are incomplete. Please include an amount and purpose, then try again.';
 
   @override
-  String agentRecordChooseSubcategory(String parent, String choices) {
-    return 'No entries were saved. Please add one of these $parent categories to your original request and send it again: $choices.';
-  }
-
-  @override
   String agentRecordCreated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6521,6 +6625,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get budgetRemaining => 'Remaining';
+
+  @override
+  String get budgetReserveToggle => 'Reserve recurring expenses for this period';
+
+  @override
+  String get budgetReserved => 'Reserved for recurring expenses';
+
+  @override
+  String get budgetDisposable => 'Available to spend';
+
+  @override
+  String get budgetReserveUnavailable => 'Recurring expenses cannot be estimated right now';
+
+  @override
+  String get budgetReserveDetails => 'Details';
+
+  @override
+  String get budgetReserveTitle => 'Reserved expenses';
+
+  @override
+  String get budgetReservePending => 'Not yet posted';
+
+  @override
+  String budgetReserveCount(int count) {
+    return '$count scheduled · Total';
+  }
+
+  @override
+  String get budgetReserveTotal => 'Total';
+
+  @override
+  String get budgetReserveEmpty => 'No pending recurring expenses this period';
+
+  @override
+  String get budgetReserveNoItems => 'Only the reserved total is available from this server.';
+
+  @override
+  String budgetReserveDays(int days) {
+    return '$days days left, including today';
+  }
 
   @override
   String budgetDaysRemaining(int days) {
@@ -8956,7 +9100,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get v4RecordingCategoryColumnsScope => 'Applies to income and expense entry on this device';
 
   @override
+  String get v4RecordingCategorySort => 'Category order';
+
+  @override
+  String get v4RecordingCategorySortCustom => 'Custom';
+
+  @override
+  String get v4RecordingCategorySortCount => 'By count';
+
+  @override
+  String get v4RecordingCategorySortRecent => 'Recent';
+
+  @override
+  String get v4RecordingCategorySortHint => 'Recent uses transaction dates in the current ledger';
+
+  @override
   String get v4RecordingCalculationHint => 'Calculate with + − × ÷';
+
+  @override
+  String v4RecordingActualAmount(String amount) {
+    return 'Recorded amount: $amount';
+  }
 
   @override
   String get v4RecordingSaveNext => 'Save & add another';
@@ -9181,7 +9345,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeAttachmentRestoreTitle => 'Bring your memories back, too.';
 
   @override
-  String get welcomeAttachmentRestoreDescription => 'Restore receipts and their transaction links, or import them later.';
+  String get welcomeAttachmentRestoreDescription => 'Restore the attachment files. Import your ledger CSV or sync from the cloud to link them to their transactions.';
 
   @override
   String get welcomeAttachmentBackupDescription => 'TAR.GZ · Receipts, screenshots and attachments';
@@ -10831,4 +10995,247 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pollLoadFailed => 'Unable to load the poll. Check your network or open it in your browser.';
+
+  @override
+  String get creditStatementDueTitle => 'Statement due';
+
+  @override
+  String creditStatementBilledRange(String range) {
+    return '$range · Billed';
+  }
+
+  @override
+  String creditStatementDatesShort(String billingDate, String dueDate) {
+    return 'Bill $billingDate · Due $dueDate';
+  }
+
+  @override
+  String creditStatementBillDateOnly(String billingDate) {
+    return 'Bill $billingDate';
+  }
+
+  @override
+  String creditStatementDatesMonthly(int billingDay, int dueDay) {
+    return 'Statement day $billingDay · Due day $dueDay';
+  }
+
+  @override
+  String creditStatementBillingDayOnly(int billingDay) {
+    return 'Statement day $billingDay';
+  }
+
+  @override
+  String creditStatementDaysLeft(int days) {
+    return '${days}d left';
+  }
+
+  @override
+  String get creditStatementDueTodayShort => 'Due today';
+
+  @override
+  String get creditStatementPaidOff => 'Paid off';
+
+  @override
+  String get creditStatementDetailsShort => 'Details';
+
+  @override
+  String creditStatementUnbilledHint(String amount) {
+    return 'Unbilled spending $amount (next cycle)';
+  }
+
+  @override
+  String get creditStatementNoUnbilledHint => 'No new unbilled spending since statement date';
+
+  @override
+  String get creditStatementRuleButton => 'Rule';
+
+  @override
+  String get creditStatementExpandBreakdown => 'Show statement breakdown';
+
+  @override
+  String get creditStatementCollapseBreakdown => 'Hide statement breakdown';
+
+  @override
+  String get creditStatementCarryover => 'Previous carryover';
+
+  @override
+  String get creditStatementOpeningOverpayment => 'Opening credit';
+
+  @override
+  String get creditStatementCycleExpense => 'Cycle spending';
+
+  @override
+  String get creditStatementCashOutSublabel => 'Includes cash advance / transfer out';
+
+  @override
+  String get creditStatementCashOutBadge => 'Noted';
+
+  @override
+  String get creditStatementCycleRefund => 'Cycle refunds';
+
+  @override
+  String get creditStatementCycleRepayment => 'Cycle repayments';
+
+  @override
+  String get creditStatementTotalDue => 'Total statement due';
+
+  @override
+  String get creditStatementRuleSummaryPrefix => 'Rule: ';
+
+  @override
+  String get creditStatementRuleModify => 'Edit';
+
+  @override
+  String get creditStatementDisclaimer => 'Estimated from recorded transactions and statement day. Post-statement spending and repayments roll into the next cycle; refer to your bank statement.';
+
+  @override
+  String get creditStatementLoadFailed => 'Failed to load statement';
+
+  @override
+  String get creditStatementLoadFailedDetail => 'Total debt is unaffected. Retry to recalculate the local billing cycle.';
+
+  @override
+  String get creditBillingDayRuleTitle => 'Statement-day transactions';
+
+  @override
+  String get creditBillingDayRuleNextCycle => 'Next cycle (default)';
+
+  @override
+  String get creditBillingDayRuleCurrentCycle => 'Current cycle';
+
+  @override
+  String get creditBillingDayRuleNextCycleShort => 'Statement day counts toward next cycle';
+
+  @override
+  String get creditBillingDayRuleCurrentCycleShort => 'Statement day counts toward current cycle';
+
+  @override
+  String get creditBillingDayRuleNeedDay => 'Select a statement day first to configure same-day attribution.';
+
+  @override
+  String creditBillingDayRuleNextCycleDesc(int day) {
+    return 'Transactions on day $day are counted in the next billing cycle (standard for most banks).';
+  }
+
+  @override
+  String creditBillingDayRuleCurrentCycleDesc(int day) {
+    return 'Transactions on day $day are counted in the current billing cycle.';
+  }
+
+  @override
+  String get creditDetailLimitAndAccount => 'Credit & Account';
+
+  @override
+  String get creditDetailAccountInfo => 'Account Info';
+
+  @override
+  String creditDetailUsedPercent(String percent) {
+    return '$percent used';
+  }
+
+  @override
+  String get creditDetailTotalDebtNetWorth => 'Total Debt (in Net Worth)';
+
+  @override
+  String get creditDetailOverpaymentNetWorth => 'Overpayment (in Net Worth)';
+
+  @override
+  String get creditDetailUnbilledNextCycle => 'Unbilled (Next Cycle)';
+
+  @override
+  String get creditDetailUnbilledLabel => 'Unbilled';
+
+  @override
+  String get creditDetailUnbilledNone => 'None';
+
+  @override
+  String get creditDetailTotalDebtLabel => 'Total Debt';
+
+  @override
+  String get creditDetailCardNoteLabel => 'Note';
+
+  @override
+  String get creditDetailPaymentDueLabel => 'Payment Due';
+
+  @override
+  String get creditDetailSetBillingDayPrompt => 'Set a billing day to calculate statement due';
+
+  @override
+  String get creditDetailSetBillingDayAction => 'Set up';
+
+  @override
+  String get creditDetailEstimateFootnote => 'Available credit and statement due are estimated from recorded transactions; refer to your bank statement.';
+
+  @override
+  String get creditDetailStatementFootnote => 'Estimated from recorded transactions; refer to your bank statement.';
+
+  @override
+  String get creditDetailStatementFallbackError => 'Failed to load statement; showing total debt instead';
+
+  @override
+  String creditDetailDatesCompact(int billingDay, int dueDay) {
+    return 'Bills day $billingDay · Due day $dueDay';
+  }
+
+  @override
+  String creditDetailBillingDayCompact(int billingDay) {
+    return 'Bills day $billingDay';
+  }
+
+  @override
+  String get creditDetailRuleCurrentPill => 'Billing day in current';
+
+  @override
+  String creditDetailPaymentDayCountdown(int day, String countdown) {
+    return 'Day $day · $countdown';
+  }
+
+  @override
+  String get creditCardBillingDayRequired => 'Please select a billing day';
+
+  @override
+  String get creditCardPaymentDueDayRequired => 'Please select a payment due day';
+
+  @override
+  String get creditCardDaysSoftHint => 'Add billing and payment due days to enable current statement and payment reminders';
+
+  @override
+  String get creditDetailBillingDayMissingTitle => 'Billing day not set · Statement disabled';
+
+  @override
+  String get creditDetailBillingDayMissingBody => 'Only total debt is shown. Add billing and payment due days to calculate statement due and enable reminders.';
+
+  @override
+  String get creditDetailPaymentDueMissingTitle => 'Payment due day not set · Reminders disabled';
+
+  @override
+  String get creditDetailPaymentDueMissingBody => 'Add a payment due day to show due countdown and enable payment reminders.';
+
+  @override
+  String get creditListBillingDayMissingTag => 'Set billing day ›';
+
+  @override
+  String get creditListPaymentDueMissingTag => 'Set due day ›';
+
+  @override
+  String categoryPickerUseParent(String name) {
+    return 'Use \"$name\"';
+  }
+
+  @override
+  String get analyticsCategoryUnspecified => 'Unspecified';
+
+  @override
+  String get categoryDetailBackToFamily => 'View all';
+
+  @override
+  String get categoryDetailDirectOnlyHint => 'Direct transactions only';
+
+  @override
+  String get updateBannerAction => 'Update';
+
+  @override
+  String updateAvailablePill(String version) {
+    return 'New $version';
+  }
 }

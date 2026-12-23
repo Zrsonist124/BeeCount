@@ -301,6 +301,17 @@ class BeeCountCloudProvider implements CloudProvider {
     return storage.updateMyProfileAppearance(appearance: appearance);
   }
 
+  Future<BeeCountCloudProfile> updateMyProfileRecordingCategorySort({
+    required String sort,
+  }) async {
+    final storage = _storage;
+    if (storage == null) {
+      throw CloudConfigurationException(
+          'BeeCount Cloud storage is not initialized.');
+    }
+    return storage.updateMyProfileRecordingCategorySort(sort: sort);
+  }
+
   /// 更新 AI 配置(providers / binding / custom_prompt / strategy 等)。
   /// 注意:API key 属于敏感字段,这条 API 只在用户自己的 session 走。
   Future<BeeCountCloudProfile> updateMyProfileAiConfig({
@@ -549,6 +560,35 @@ class BeeCountCloudProvider implements CloudProvider {
           'BeeCount Cloud storage is not initialized.');
     }
     return storage.readLedgerStats(ledgerId: ledgerId);
+  }
+
+  /// Read total and items together. Never mix a newer Cloud cursor with
+  /// an older locally posted total.
+  Future<Map<String, dynamic>?> readBudgetReserveUsage(
+      String ledgerId, String budgetId, double used, {String? timeZone}) async {
+    final storage = this.storage as BeeCountCloudStorageService;
+    final response = await storage._authedRequest(
+      method: 'GET',
+      path: '/read/ledgers/${Uri.encodeComponent(ledgerId)}/budgets/usage',
+      query: {
+        'include_recurring': 'true',
+        if (timeZone != null) 'time_zone': timeZone,
+        'tz_offset_minutes': DateTime.now().timeZoneOffset.inMinutes.toString(),
+      },
+    ).timeout(const Duration(seconds: 15));
+    if (response.statusCode != 200) {
+      throw CloudStorageException('Read budget usage failed (${response.statusCode})');
+    }
+    final body = jsonDecode(utf8.decode(response.bodyBytes)) as Map<String, dynamic>;
+    final amount = body['recurring_reserve'];
+    if (amount is! num || !amount.isFinite || amount < 0) return null;
+    for (final row in body['items'] as List) {
+      if (row['budget_id'] == budgetId && row['used'] is num &&
+          ((row['used'] as num) - used).abs() < 0.005) {
+        return body;
+      }
+    }
+    return null;
   }
 
   /// Reads and edits the Cloud-owned schedule through the authenticated ledger API.
@@ -2532,6 +2572,18 @@ class BeeCountCloudStorageService implements CloudStorageService {
     required Map<String, dynamic> appearance,
   }) async {
     return _patchMyProfile(body: {'appearance': appearance});
+  }
+
+  Future<BeeCountCloudProfile> updateMyProfileRecordingCategorySort({
+    required String sort,
+  }) async {
+    const key = 'recording_category_sort';
+    final profile = await _patchMyProfile(body: {key: sort});
+    if (profile.appearance?[key] == sort) return profile;
+    // Older servers ignore the dedicated field. Keep their other settings
+    // when writing via the appearance snapshot those servers support.
+    return updateMyProfileAppearance(
+        appearance: {...?profile.appearance, key: sort});
   }
 
   /// 推送 AI 配置(providers 数组 + binding + custom_prompt + strategy 等)

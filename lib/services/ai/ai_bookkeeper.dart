@@ -6,6 +6,7 @@ import '../../ai/core/bill_info.dart';
 import '../../ai/core/prompt_builder.dart';
 import '../../data/repositories/base_repository.dart';
 import '../../l10n/app_localizations.dart';
+import '../../utils/shared_ledger_picker_filter.dart';
 import '../billing/bill_creation_service.dart';
 import '../system/logger_service.dart';
 import 'bookkeeping_result.dart';
@@ -70,6 +71,15 @@ class AiBookkeeper {
     return _engine.extractFromText(text, context, billGuard: billGuard);
   }
 
+  Future<List<BillInfo>> extractImageBills(
+      {required File image,
+      required int ledgerId,
+      String billGuard = ''}) async {
+    final context = await AiExtractionContext.forLedger(
+        repository: _repo, ledgerId: ledgerId);
+    return _engine.extractFromImage(image, context, billGuard: billGuard);
+  }
+
   /// 图片记账(相册 / 相机 / 自动截图)
   ///
   /// [billGuard] 前置过滤段，截图/自动路径传入 [PromptBuilder.billGuardForImage]，
@@ -86,12 +96,8 @@ class AiBookkeeper {
     Future<void> Function(int txId, int index)? onSaved,
     void Function()? onSaving,
   }) async {
-    final context = await AiExtractionContext.forLedger(
-      repository: _repo,
-      ledgerId: ledgerId,
-    );
-    final bills =
-        await _engine.extractFromImage(image, context, billGuard: billGuard);
+    final bills = await extractImageBills(
+        image: image, ledgerId: ledgerId, billGuard: billGuard);
     return persistBills(
       bills: bills,
       ledgerId: ledgerId,
@@ -141,7 +147,6 @@ class AiBookkeeper {
     Future<void> Function(int txId, int index)? onSaved,
     void Function()? onSaving,
     Future<int?> Function(Future<int?> Function())? atomicBill,
-    bool requestCategoryChoice = false,
     String? sourceText,
   }) async {
     if (bills.isEmpty) {
@@ -167,7 +172,6 @@ class AiBookkeeper {
               ledgerId: ledgerId,
               billingTypes: billingTypes,
               l10n: l10n,
-              requestCategoryChoice: requestCategoryChoice,
               sourceText: bills.length == 1 ? sourceText : null,
             );
         final txId = await (atomicBill == null ? save() : atomicBill(save));
@@ -203,9 +207,6 @@ class AiBookkeeper {
         }
         saved.add(enriched);
         txIds.add(txId);
-      } on BillCategoryNeedsChoice {
-        // Roll back the interactive message before asking the user to choose.
-        rethrow;
       } catch (e, st) {
         failed++;
         logger.error(_tag, '第 ${i + 1} 笔创建异常', e, st);
@@ -268,6 +269,10 @@ class AiBookkeeper {
       if (tx.categoryId != null) {
         final cat = await _repo.getCategoryById(tx.categoryId!);
         actualCategory = cat?.name;
+      } else if (tx.categorySyncIdOverride case final String syncId) {
+        final shared =
+            await _repo.getSharedSyntheticCategoriesForLedger(tx.ledgerId);
+        actualCategory = shared[syntheticIdForSyncId(syncId)]?.name;
       }
       if (tx.accountId != null) {
         final acc = await _repo.getAccount(tx.accountId!);

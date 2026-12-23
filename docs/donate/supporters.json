@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-22",
   "maintainers": [
     "TNT-Likely"
   ],
@@ -31,6 +31,11 @@
       "amountCny": 66
     },
     {
+      "github": "shd1ve",
+      "name": "wyhhhh",
+      "amountCny": 66
+    },
+    {
       "github": "JOHN-2025",
       "name": "JOHN-2025",
       "amountCny": 30
@@ -58,6 +63,11 @@
     {
       "github": "zifengfanzhuo",
       "name": "紫风",
+      "amountCny": 5
+    },
+    {
+      "github": "Cangwu1937",
+      "name": "冰糖葫芦不要冰",
       "amountCny": 5
     }
   ]
