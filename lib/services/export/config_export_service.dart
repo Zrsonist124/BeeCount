@@ -9,6 +9,7 @@ import '../../utils/app_localizations_resolver.dart';
 import '../../data/db.dart';
 import '../../data/repositories/base_repository.dart';
 import '../system/logger_service.dart';
+import '../../ai/privacy/ai_privacy_consent.dart';
 import '../../ai/providers/ai_constants.dart';
 import '../../ai/providers/ai_provider_config.dart';
 import '../../ai/providers/ai_provider_manager.dart';
@@ -933,6 +934,8 @@ class AccountItem {
   final String? bankName; // 开户行
   final String? cardLastFour; // 卡号后四位
   final String? note; // 备注
+  final bool hidden; // 是否隐藏
+  final bool excludeFromTotal; // 是否不计入总资产
 
   const AccountItem({
     required this.name,
@@ -946,6 +949,8 @@ class AccountItem {
     this.bankName,
     this.cardLastFour,
     this.note,
+    this.hidden = false,
+    this.excludeFromTotal = false,
   });
 
   Map<String, dynamic> toMap() {
@@ -954,6 +959,8 @@ class AccountItem {
       'type': type,
       'currency': currency,
       'initial_balance': initialBalance,
+      'hidden': hidden,
+      'exclude_from_total': excludeFromTotal,
     };
     if (createdAt != null) map['created_at'] = createdAt;
     if (creditLimit != null) map['credit_limit'] = creditLimit;
@@ -978,6 +985,10 @@ class AccountItem {
       bankName: map['bank_name'] as String?,
       cardLastFour: map['card_last_four'] as String?,
       note: map['note'] as String?,
+      hidden: (map['hidden'] as bool?) ?? false,
+      excludeFromTotal: (map['exclude_from_total'] as bool?) ??
+          (map['excludeFromTotal'] as bool?) ??
+          false,
     );
   }
 
@@ -994,6 +1005,8 @@ class AccountItem {
       bankName: account.bankName,
       cardLastFour: account.cardLastFour,
       note: account.note,
+      hidden: account.hidden,
+      excludeFromTotal: account.excludeFromTotal,
     );
   }
 }
@@ -2193,6 +2206,14 @@ class ConfigExportService {
           if (itemMap.containsKey('note') && itemMap['note'] != null) {
             buffer.writeln('      note: "${itemMap['note']}"');
           }
+          if (itemMap.containsKey('hidden') && itemMap['hidden'] != null) {
+            buffer.writeln('      hidden: ${itemMap['hidden']}');
+          }
+          if (itemMap.containsKey('exclude_from_total') &&
+              itemMap['exclude_from_total'] != null) {
+            buffer.writeln(
+                '      exclude_from_total: ${itemMap['exclude_from_total']}');
+          }
         }
       }
       buffer.writeln();
@@ -2384,7 +2405,19 @@ class ConfigExportService {
         await prefs.setString(AIConstants.keyAiStrategy, config.ai!.strategy!);
       }
       if (config.ai!.enabled != null) {
-        await prefs.setBool(AIConstants.keyAiBillExtractionEnabled, config.ai!.enabled!);
+        final desiredEnabled = config.ai!.enabled!;
+        final effectiveEnabled =
+            desiredEnabled && await AiPrivacyConsentStore.isConsented();
+        if (desiredEnabled && !effectiveEnabled) {
+          logger.info(
+            'ConfigImport',
+            'AI隐私声明尚未同意，导入配置时保持 AI 开关为关闭状态',
+          );
+        }
+        await prefs.setBool(
+          AIConstants.keyAiBillExtractionEnabled,
+          effectiveEnabled,
+        );
       }
       if (config.ai!.useVision != null) {
         await prefs.setBool(AIConstants.keyAiUseVision, config.ai!.useVision!);
@@ -2718,6 +2751,8 @@ class ConfigExportService {
             bankName: d.Value(item.bankName),
             cardLastFour: d.Value(item.cardLastFour),
             note: d.Value(item.note),
+            hidden: d.Value(item.hidden),
+            excludeFromTotal: d.Value(item.excludeFromTotal),
           )).toList();
 
           // 使用 repository 方法进行批量插入

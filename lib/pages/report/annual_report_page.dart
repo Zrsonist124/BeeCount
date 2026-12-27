@@ -1,6 +1,7 @@
 import 'package:beecount_business_ui/annual_report.dart';
 import 'package:beecount_ui/beecount_ui.dart';
 import 'annual/widgets/annual_report_sections.dart';
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
@@ -12,6 +13,8 @@ import '../../data/category_rollup.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../utils/month_range.dart';
+import 'annual/annual_story_page.dart';
+import 'annual/annual_reminder.dart';
 import 'annual/bindings/annual_poster_projection.dart';
 import '../../data/db.dart';
 import '../../services/export/share_poster_types.dart';
@@ -21,6 +24,7 @@ import '../shared/widgets/community_honor_widgets.dart';
 /// 年度账单数据
 class AnnualReportData {
   final int year;
+  final int? ledgerId;
   final String currencyCode;
   final int totalDays;
   final int totalRecords;
@@ -39,6 +43,7 @@ class AnnualReportData {
 
   const AnnualReportData({
     required this.year,
+    this.ledgerId,
     this.currencyCode = 'CNY',
     required this.totalDays,
     required this.totalRecords,
@@ -58,10 +63,11 @@ class AnnualReportData {
 }
 
 /// 年度账单数据 Provider
-final annualReportDataProvider =
-    FutureProvider.family<AnnualReportData?, int>((ref, year) async {
+final annualReportDataProvider = FutureProvider.autoDispose
+    .family<AnnualReportData?, int>((ref, year) async {
   final ledgerId = ref.watch(currentLedgerIdProvider);
   final repo = ref.watch(repositoryProvider);
+  ref.watch(statsRefreshProvider);
 
   // 获取年度收支总额
   final (income, expense) =
@@ -185,6 +191,7 @@ final annualReportDataProvider =
 
   return AnnualReportData(
     year: year,
+    ledgerId: ledgerId,
     currencyCode: ledger?.currency.toUpperCase() ?? 'CNY',
     totalDays: totalDays,
     totalRecords: transactions.length,
@@ -216,10 +223,15 @@ class _AnnualReportPageState extends ConsumerState<AnnualReportPage> {
   int _currentPage = 0;
   late int _selectedYear;
   bool _generatingPoster = false;
+  AnnualReminder? _settings;
+  int? _viewed;
   @override
   void initState() {
     super.initState();
-    _selectedYear = widget.initialYear ?? DateTime.now().year;
+    final now = ref.read(annualClockProvider)();
+    _selectedYear = widget.initialYear ??
+        invitationYear(now, ref.read(currentMonthStartDayProvider)) ??
+        now.year;
   }
 
   @override
@@ -233,7 +245,31 @@ class _AnnualReportPageState extends ConsumerState<AnnualReportPage> {
     final l = AppLocalizations.of(context);
     final cards = BeeCardTheme.of(context);
     final dataAsync = ref.watch(annualReportDataProvider(_selectedYear));
-    final currentYear = DateTime.now().year;
+    final now = ref.read(annualClockProvider)();
+    final currentYear = now.year;
+    final store = ref.watch(annualReminderProvider).valueOrNull;
+    if (store != _settings) {
+      _settings = store;
+      _viewed = null;
+      if (store != null) unawaited(store.refresh(currentYear - 1));
+    }
+    if (store != null &&
+        _viewed != _selectedYear &&
+        dataAsync.valueOrNull != null &&
+        !now.isBefore(
+            yearRangeFor(_selectedYear, ref.read(currentMonthStartDayProvider))
+                .end)) {
+      final year = _selectedYear;
+      _viewed = year;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted &&
+            _settings == store &&
+            _selectedYear == year &&
+            ModalRoute.of(context)?.isCurrent == true) {
+          unawaited(store.change('view', year));
+        }
+      });
+    }
     final years = {...List.generate(5, (i) => currentYear - i), _selectedYear}
         .toList()
       ..sort((a, b) => b.compareTo(a));
@@ -251,9 +287,51 @@ class _AnnualReportPageState extends ConsumerState<AnnualReportPage> {
                     icon: const BeeLineIcon('X', size: 22)),
                 const SizedBox(width: 4),
                 Expanded(
-                    child: Text(l.annualReportTitle,
-                        style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.w600))),
+                    child: FittedBox(
+                        alignment: Alignment.centerLeft,
+                        fit: BoxFit.scaleDown,
+                        child: Text(l.annualReportTitle,
+                            style: const TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.w600)))),
+                if (AnnualStoryPage.supported)
+                  Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: TextButton(
+                          key: const ValueKey('annual-story'),
+                          style: TextButton.styleFrom(
+                              backgroundColor: const Color(0xff10182b),
+                              foregroundColor: const Color(0xffffd999),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 12)),
+                          onPressed: () {
+                            final ledgerId = ref.read(currentLedgerIdProvider);
+                            final year = _selectedYear;
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                    builder: (_) => AnnualStoryPage(
+                                        year: year, ledgerId: ledgerId)));
+                          },
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            const BeeLineIcon('Sparkles',
+                                size: 16, color: Color(0xffffd999)),
+                            const SizedBox(width: 6),
+                            ConstrainedBox(
+                                constraints: BoxConstraints(
+                                    maxWidth:
+                                        MediaQuery.sizeOf(context).width * .21),
+                                child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                        MediaQuery.sizeOf(context).width <
+                                                    360 ||
+                                                MediaQuery.textScalerOf(context)
+                                                        .scale(14) >
+                                                    16
+                                            ? '3D'
+                                            : l.annualStoryTitle,
+                                        semanticsLabel: l.annualStoryTitle))),
+                          ]))),
                 Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
@@ -280,8 +358,22 @@ class _AnnualReportPageState extends ConsumerState<AnnualReportPage> {
                           }
                         })),
               ])),
+          if (store != null)
+            ValueListenableBuilder<AnnualState>(
+              valueListenable: store,
+              builder: (context, state, _) => SwitchListTile.adaptive(
+                key: const ValueKey('annual-reminder-switch'),
+                dense: true,
+                title: Text(l.annualInviteSetting,
+                    style: const TextStyle(fontSize: 13)),
+                value: !state.muted,
+                onChanged: (enabled) =>
+                    store.change(enabled ? 'enable' : 'mute', currentYear - 1),
+              ),
+            ),
           Expanded(
               child: dataAsync.when(
+                  skipLoadingOnReload: true,
                   loading: () => Center(
                           child:
                               Column(mainAxisSize: MainAxisSize.min, children: [
@@ -305,6 +397,11 @@ class _AnnualReportPageState extends ConsumerState<AnnualReportPage> {
                                 child: Text(l.helpCenterRetry))
                           ]))),
                   data: (data) {
+                    // 仅在同一账本内复用刷新前的快照。
+                    if (dataAsync.isLoading &&
+                        data?.ledgerId != ref.watch(currentLedgerIdProvider)) {
+                      return Center(child: Text(l.annualReportGenerating));
+                    }
                     if (data == null) {
                       return Center(
                           child: Padding(
@@ -366,9 +463,10 @@ class _AnnualReportPageState extends ConsumerState<AnnualReportPage> {
                               child: BeeButton(
                                   key: const ValueKey('annual-generate-poster'),
                                   label: l.annualReportShareButton,
-                                  onPressed: _generatingPoster
-                                      ? null
-                                      : _generatePoster,
+                                  onPressed:
+                                      _generatingPoster || dataAsync.isLoading
+                                          ? null
+                                          : _generatePoster,
                                   icon: const BeeLineIcon('Share', size: 18))))
                     ]);
                   })),
@@ -378,7 +476,8 @@ class _AnnualReportPageState extends ConsumerState<AnnualReportPage> {
   Future<void> _generatePoster() async {
     if (_generatingPoster) return;
     final dataAsync = ref.read(annualReportDataProvider(_selectedYear));
-    final data = dataAsync.valueOrNull;
+    if (dataAsync.isLoading) return;
+    final data = dataAsync.asData?.value;
     if (data == null) return;
 
     final l10n = AppLocalizations.of(context);

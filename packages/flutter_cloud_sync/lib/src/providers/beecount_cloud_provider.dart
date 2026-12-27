@@ -187,6 +187,15 @@ class BeeCountCloudProvider implements CloudProvider {
     await _realtime?.stop();
   }
 
+  Future<Map<String, dynamic>> annualReminder(String action, int year) {
+    final storage = _storage;
+    if (storage == null) {
+      throw CloudConfigurationException(
+          'BeeCount Cloud storage is not initialized.');
+    }
+    return storage.annualReminder(action, year);
+  }
+
   Future<BeeCountCloudProfile> getMyProfile() async {
     final storage = _storage;
     if (storage == null) {
@@ -2487,6 +2496,18 @@ class BeeCountCloudStorageService implements CloudStorageService {
       }
     }
     return result;
+  }
+
+  Future<Map<String, dynamic>> annualReminder(String action, int year) async {
+    final response = await _authedRequest(
+      method: 'POST',
+      path: '/profile/annual-reminder',
+      body: {'action': action, 'year': year},
+    ).timeout(const Duration(seconds: 5));
+    if (response.statusCode != 200) {
+      throw CloudStorageException('Annual reminder unavailable');
+    }
+    return _decodeJsonObject(response.body);
   }
 
   Future<BeeCountCloudProfile> getMyProfile() async {
@@ -5100,6 +5121,8 @@ class BeeCountCloudSharedAccount {
     this.paymentDueDay,
     this.bankName,
     this.cardLastFour,
+    this.hidden = false,
+    this.excludeFromTotal = false,
   });
 
   final String syncId;
@@ -5113,6 +5136,8 @@ class BeeCountCloudSharedAccount {
   final int? paymentDueDay;
   final String? bankName;
   final String? cardLastFour;
+  final bool hidden;
+  final bool excludeFromTotal;
 
   factory BeeCountCloudSharedAccount.fromJson(Map<String, dynamic> json) {
     return BeeCountCloudSharedAccount(
@@ -5127,6 +5152,10 @@ class BeeCountCloudSharedAccount {
       paymentDueDay: (json['payment_due_day'] as num?)?.toInt(),
       bankName: json['bank_name'] as String?,
       cardLastFour: json['card_last_four'] as String?,
+      hidden: (json['hidden'] as bool?) ?? false,
+      excludeFromTotal: (json['exclude_from_total'] as bool?) ??
+          (json['excludeFromTotal'] as bool?) ??
+          false,
     );
   }
 }

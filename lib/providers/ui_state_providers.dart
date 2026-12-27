@@ -43,9 +43,12 @@ final pendingNewTransactionTypeProvider = StateProvider<String?>((ref) => null);
 final pendingNewTransactionCategoryIdProvider =
     StateProvider<int?>((ref) => null);
 
-// beecount://open?page=... 深链的待处理目标页面（assets/budget/detail），
+// beecount://open?page=... 深链的待处理目标页面（assets/budget/detail/ai_tasks），
 // 配合 AppLinkAction.open 使用
 final pendingOpenPageProvider = StateProvider<String?>((ref) => null);
+
+// beecount://open?page=ai_tasks&taskId=... 携带的可选任务 ID
+final pendingOpenTaskIdProvider = StateProvider<String?>((ref) => null);
 
 // 首页滚动到顶部触发器（每次改变值时触发滚动）
 final homeScrollToTopProvider = StateProvider<int>((ref) => 0);
@@ -218,6 +221,8 @@ final appSplashInitProvider = FutureProvider<void>((ref) async {
       ref.watch(noteHistoryPreferencesInitProvider.future),
       ref.watch(smartBillingAutoTagsInitProvider.future),
       ref.watch(smartBillingAutoAttachmentInitProvider.future),
+      ref.watch(smartBillingBackgroundModeInitProvider.future),
+      ref.watch(smartBillingReviewBeforeSaveInitProvider.future),
       ref.watch(incomeExpenseColorSchemeInitProvider.future),
       ref.watch(displayNameInitProvider.future),
       ref.watch(baseCurrencyInitProvider.future),
@@ -412,7 +417,7 @@ final aiAssistantEnabledProvider =
   final prefs = await SharedPreferences.getInstance();
   final link = ref.keepAlive();
   ref.onDispose(() => link.close());
-  return prefs.getBool(AIConstants.keyAiBillExtractionEnabled) ?? true; // 默认开启
+  return prefs.getBool(AIConstants.keyAiBillExtractionEnabled) ?? false; // 默认关闭，与 AIConfigNotifier 一致
 });
 
 class AIAssistantSetter {
