@@ -93,9 +93,23 @@ jobs:
             fi
             for f in $CONFLICTS; do
               case "$f" in
-                android/app/src/main/AndroidManifest.xml|lib/services/update/update_checker.dart|.github/workflows/*)
+                android/app/src/main/AndroidManifest.xml|lib/services/update/update_checker.dart)
                   echo "保留本地版本: $f"
                   git checkout --ours -- "$f" && git add -- "$f"
+                  ;;
+                .github/workflows/*)
+                  # 上游对 workflow 的改动一律不采纳，保留合并前的本地版本。
+                  # 若 BASE 里本来没有该文件（例如上游 4.3.2 的 pr-lint.yml），
+                  # 冲突类型是 modify/delete：--ours 没有这个文件，
+                  # git checkout --ours 会报 "does not have our version"，
+                  # 必须用 git rm 把删除状态提交掉，才能继续合并。
+                  if git cat-file -e "$BASE:$f" 2>/dev/null; then
+                    echo "保留本地版本: $f"
+                    git checkout "$BASE" -- "$f" && git add -- "$f"
+                  else
+                    echo "忽略上游新增/修改的 workflow: $f"
+                    git rm -f -- "$f"
+                  fi
                   ;;
                 *)
                   echo "::error::未预期的冲突文件 $f —— 需要人工合并"
